@@ -1,0 +1,4 @@
+{'pair': 'hexagonal / oblique E', 'eps': 0.05, 'area': 41.92, 'lambda': 2.0, 'found': 9782, 'predicted': 10168.5, 'excess': -0.03801, 'lambda_times_excess': -0.076, 'seconds': 13}
+{'pair': 'hexagonal / oblique E', 'eps': 0.05, 'area': 62.88, 'lambda': 3.0, 'found': 50340, 'predicted': 51478.0, 'excess': -0.02211, 'lambda_times_excess': -0.0663, 'seconds': 40}
+{'pair': 'hexagonal / oblique E', 'eps': 0.05, 'area': 83.84, 'lambda': 4.0, 'found': 158756, 'predicted': 162695.8, 'excess': -0.02422, 'lambda_times_excess': -0.0969, 'seconds': 129}
+{'pair': 'hexagonal / oblique E', 'eps': 0.05, 'area': 104.8, 'lambda': 5.0, 'found': 400024, 'predicted': 397206.5, 'excess': 0.00709, 'lambda_times_excess': 0.0355, 'seconds': 307}

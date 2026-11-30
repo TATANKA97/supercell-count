@@ -1,0 +1,92 @@
+Corollary 4 tests (cube tolerance)
+  Z2 / oblique eps=0.05              A=   20.00 n1<=   20  raw  1.029  corrected  0.932  lambda 0.993
+  Z2 / oblique eps=0.05              A=   30.00 n1<=   30  raw  1.089  corrected  1.020  lambda 1.49
+  Z2 / oblique eps=0.05              A=   40.00 n1<=   40  raw  1.084  corrected  1.032  lambda 1.986
+  Z2 / oblique eps=0.05              A=   50.00 n1<=   50  raw  1.068  corrected  1.027  lambda 2.483
+  Z2 / oblique eps=0.05              A=   60.00 n1<=   60  raw  1.067  corrected  1.032  lambda 2.979
+  oblique / oblique eps=0.05         A=   20.00 n1<=   15  raw  1.132  corrected  1.168  lambda 0.786
+  oblique / oblique eps=0.05         A=   30.00 n1<=   23  raw  1.105  corrected  1.092  lambda 1.178
+  oblique / oblique eps=0.05         A=   40.00 n1<=   31  raw  1.120  corrected  1.084  lambda 1.571
+  oblique / oblique eps=0.05         A=   50.00 n1<=   39  raw  1.138  corrected  1.087  lambda 1.964
+  Z2 / hexagonal x 1.07 eps=0.05     A=   20.00 n1<=   20  raw  0.742  corrected  0.673  lambda 1.004
+  Z2 / hexagonal x 1.07 eps=0.05     A=   30.00 n1<=   30  raw  0.744  corrected  0.697  lambda 1.506
+  Z2 / hexagonal x 1.07 eps=0.05     A=   40.00 n1<=   40  raw  0.845  corrected  0.804  lambda 2.009
+  Z2 / hexagonal x 1.07 eps=0.05     A=   50.00 n1<=   50  raw  0.845  corrected  0.812  lambda 2.511
+  Z2 / hexagonal x 1.07 eps=0.05     A=   60.00 n1<=   60  raw  0.865  corrected  0.837  lambda 3.013
+  Z2 / 1.07 Z[sqrt-2] eps=0.05       A=   20.00 n1<=   20  raw  0.644  corrected  0.583  lambda 0.786
+  Z2 / 1.07 Z[sqrt-2] eps=0.05       A=   30.00 n1<=   30  raw  0.870  corrected  0.815  lambda 1.179
+  Z2 / 1.07 Z[sqrt-2] eps=0.05       A=   40.00 n1<=   40  raw  0.929  corrected  0.884  lambda 1.572
+  Z2 / 1.07 Z[sqrt-2] eps=0.05       A=   50.00 n1<=   50  raw  0.934  corrected  0.897  lambda 1.965
+  Z2 / 1.07 Z[sqrt-5] eps=0.05       A=   20.00 n1<=   20  raw  1.320  corrected  1.195  lambda 0.625
+  Z2 / 1.07 Z[sqrt-5] eps=0.05       A=   30.00 n1<=   30  raw  1.059  corrected  0.992  lambda 0.937
+  Z2 / 1.07 Z[sqrt-5] eps=0.05       A=   40.00 n1<=   40  raw  0.993  corrected  0.944  lambda 1.25
+  Z2 / 1.07 Z[sqrt-5] eps=0.05       A=   50.00 n1<=   50  raw  1.023  corrected  0.983  lambda 1.562
+  phosphorene twisted eps=0.05       A=   20.00 n1<=   15  raw  1.312  corrected  1.186  lambda 0.756
+  phosphorene twisted eps=0.05       A=   30.00 n1<=   22  raw  1.128  corrected  1.163  lambda 1.134
+  phosphorene twisted eps=0.05       A=   40.00 n1<=   30  raw  1.305  corrected  1.259  lambda 1.511
+  phosphorene twisted eps=0.05       A=   50.00 n1<=   37  raw  1.152  corrected  1.188  lambda 1.889
+  phosphorene twisted eps=0.05       A=   60.00 n1<=   45  raw  1.201  corrected  1.185  lambda 2.267
+  phosphorene twisted eps=0.03       A=   20.00 n1<=   15  raw  1.607  corrected  1.453  lambda 0.453
+  phosphorene twisted eps=0.03       A=   30.00 n1<=   22  raw  1.165  corrected  1.201  lambda 0.68
+  phosphorene twisted eps=0.03       A=   40.00 n1<=   30  raw  1.273  corrected  1.228  lambda 0.907
+  phosphorene twisted eps=0.03       A=   50.00 n1<=   37  raw  1.267  corrected  1.306  lambda 1.134
+  phosphorene twisted eps=0.03       A=   60.00 n1<=   45  raw  1.420  corrected  1.401  lambda 1.36
+Convergence, Z2 / oblique (cube tolerance)
+  eps=0.05                           A=   30.00 n1<=   30  raw  1.089  corrected  1.020  lambda 1.49
+  eps=0.05                           A=   40.00 n1<=   40  raw  1.084  corrected  1.032  lambda 1.986
+  eps=0.05                           A=   50.00 n1<=   50  raw  1.068  corrected  1.027  lambda 2.483
+  eps=0.05                           A=   60.00 n1<=   60  raw  1.067  corrected  1.032  lambda 2.979
+  eps=0.05                           A=   70.00 n1<=   70  raw  1.048  corrected  1.019  lambda 3.476
+  eps=0.05                           A=   80.00 n1<=   80  raw  1.045  corrected  1.019  lambda 3.972
+  eps=0.05                           A=   90.00 n1<=   90  raw  1.042  corrected  1.019  lambda 4.469
+  eps=0.05                           A=  100.00 n1<=  100  raw  1.037  corrected  1.016  lambda 4.965
+  eps=0.05                           A=  115.00 n1<=  115  raw  1.025  corrected  1.007  lambda 5.71
+  eps=0.05                           A=  130.00 n1<=  130  raw  1.026  corrected  1.010  lambda 6.455
+  eps=0.05                           A=  145.00 n1<=  145  raw  1.023  corrected  1.009  lambda 7.199
+  eps=0.02                           A=   75.00 n1<=   75  raw  1.088  corrected  1.060  lambda 1.49
+  eps=0.02                           A=  100.00 n1<=  100  raw  1.073  corrected  1.052  lambda 1.986
+  eps=0.02                           A=  125.00 n1<=  125  raw  1.045  corrected  1.028  lambda 2.483
+  eps=0.02                           A=  150.00 n1<=  150  raw  1.042  corrected  1.029  lambda 2.979
+  eps=0.02                           A=  175.00 n1<=  175  raw  1.031  corrected  1.019  lambda 3.476
+  eps=0.02                           A=  200.00 n1<=  200  raw  1.027  corrected  1.016  lambda 3.972
+  eps=0.02                           A=  250.00 n1<=  250  raw  1.021  corrected  1.013  lambda 4.965
+  eps=0.02                           A=  300.00 n1<=  300  raw  1.021  corrected  1.014  lambda 5.958
+  eps=0.01                           A=  200.00 n1<=  200  raw  1.101  corrected  1.090  lambda 1.986
+  eps=0.01                           A=  300.00 n1<=  300  raw  1.067  corrected  1.060  lambda 2.979
+Further generic pairs (cube tolerance)
+  hexagonal / oblique E eps=0.05     A=   41.92 n1<=   48  raw  0.962  corrected  0.954  lambda 2.0
+  hexagonal / oblique E eps=0.05     A=   62.88 n1<=   72  raw  0.978  corrected  0.984  lambda 3.0
+  hexagonal / oblique E eps=0.05     A=   83.84 n1<=   96  raw  0.976  corrected  0.988  lambda 4.0
+  hexagonal / oblique E eps=0.05     A=  104.80 n1<=  121  raw  1.007  corrected  0.991  lambda 5.0
+  oblique A / oblique B eps=0.05     A=   46.43 n1<=   42  raw  0.998  corrected  0.967  lambda 2.0
+  oblique A / oblique B eps=0.05     A=   69.64 n1<=   63  raw  0.981  corrected  0.965  lambda 3.0
+  oblique A / oblique B eps=0.05     A=   92.86 n1<=   84  raw  0.991  corrected  0.983  lambda 4.0
+  oblique A / oblique B eps=0.05     A=  116.07 n1<=  105  raw  0.992  corrected  0.989  lambda 5.0
+  oblique A / oblique B eps=0.02     A=  116.07 n1<=  105  raw  0.905  corrected  0.902  lambda 2.0
+  oblique A / oblique B eps=0.02     A=  174.11 n1<=  158  raw  0.940  corrected  0.931  lambda 3.0
+  oblique A / oblique B eps=0.02     A=  232.14 n1<=  210  raw  0.949  corrected  0.955  lambda 4.0
+  oblique C / oblique D eps=0.05     A=   50.91 n1<=   39  raw  1.058  corrected  1.087  lambda 2.0
+  oblique C / oblique D eps=0.05     A=   76.37 n1<=   59  raw  1.048  corrected  1.059  lambda 3.0
+  oblique C / oblique D eps=0.05     A=  101.83 n1<=   79  raw  1.052  corrected  1.054  lambda 4.0
+  oblique C / oblique D eps=0.05     A=  127.29 n1<=   99  raw  1.056  corrected  1.053  lambda 5.0
+  oblique C / oblique D eps=0.02     A=  127.29 n1<=   99  raw  1.075  corrected  1.072  lambda 2.0
+Real pairs (spectral tolerance): generic, then isotropic
+  graphene/hBN eps=0.005: no generic match  lambda 0.3745
+      isotropic                      A=  400.00 n1<=   76  raw  0.877  corrected  0.871
+  MoS2/WSe2 eps=0.01                 A=  600.00 n1<=   69  raw  0.326  corrected  0.324  lambda 0.6679
+      isotropic                      A=  600.00 n1<=   69  raw  0.985  corrected  0.981
+  phosphorene/phosphorene eps=0.02   A=  600.00 n1<=   41  raw  1.553  corrected  1.535  lambda 0.8275
+  phosphorene/phosphorene eps=0.04   A=  400.00 n1<=   27  raw  1.145  corrected  1.159  lambda 1.1033
+  MoS2/WSe2 eps=0.03                 A=  400.00 n1<=   46  raw  0.499  corrected  0.488  lambda 1.3359
+      isotropic                      A=  400.00 n1<=   46  raw  0.739  corrected  0.731
+  phosphorene/MoS2 eps=0.03          A=  500.00 n1<=   34  raw  0.851  corrected  0.849  lambda 1.3393
+  graphene/MoS2 eps=0.02             A=  500.00 n1<=   95  raw  0.633  corrected  0.627  lambda 1.4842
+      isotropic                      A=  500.00 n1<=   95  raw  0.862  corrected  0.858
+  graphene/hBN eps=0.01              A=  800.00 n1<=  152  raw  0.601  corrected  0.600  lambda 1.4982
+      isotropic                      A=  800.00 n1<=  152  raw  0.948  corrected  0.947
+  graphene/hBN eps=0.02              A=  500.00 n1<=   95  raw  1.293  corrected  1.281  lambda 1.8727
+      isotropic                      A=  500.00 n1<=   95  raw  0.922  corrected  0.918
+  graphene/hBN eps=0.01              A=  500.00 n1<=   95  raw  0.380  corrected  0.376  lambda 0.9364
+      isotropic                      A=  500.00 n1<=   95  raw  0.862  corrected  0.858
+  graphene/MoS2 eps=0.04             A=  400.00 n1<=   76  raw  1.015  corrected  1.000  lambda 2.3747
+      isotropic                      A=  400.00 n1<=   76  raw  1.172  corrected  1.163

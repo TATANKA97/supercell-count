@@ -1,0 +1,19 @@
+graphene/hBN, eps = 0.1 % (spectral), strain on graphene
+  2.46 / 2.504                 28/27 cell: -0.0456 %;  Prop. 8: hBN >= 27, graphene >= 28;  smallest found up to 30 graphene cells: 28 graphene cells, theta 10.893;  aligned 54x54 on 53x53 (-0.0964 %, 11450 atoms)
+  Howe 2003 / Paszkowicz 2002  28/27 cell: -0.0867 %;  Prop. 8: hBN >= 27, graphene >= 28;  smallest found up to 30 graphene cells: 28 graphene cells, theta 49.107;  aligned 56x56 on 55x55 (-0.0701 %, 12322 atoms)
+  Koda 2016 (DFT)              28/27 cell: -0.0107 %;  Prop. 8: hBN >= 26, graphene >= 27;  smallest found up to 29 graphene cells: 28 graphene cells, theta 49.107;  aligned 53x53 on 52x52 (-0.0971 %, 11026 atoms)
+  Baskin-Meyer 1955            28/27 cell: +0.0271 %;  Prop. 8: hBN >= 26, graphene >= 27;  smallest found up to 29 graphene cells: 28 graphene cells, theta 49.107;  aligned 52x52 on 51x51 (-0.0963 %, 10610 atoms)
+  Trucano-Chen 1975            28/27 cell: -0.1799 %;  Prop. 8: hBN >= 29, graphene >= 30;  smallest found up to 32 graphene cells: none;  aligned 59x59 on 58x58 (-0.0711 %, 13690 atoms)
+
+MoS2/WS2, eps = 0.05 %: Proposition 8 on a 21 x 21 grid of +-0.01 angstrom around 3.1604 / 3.1532
+  central constants: at least 180 cells of layer 1
+  on the grid: from 55 to 468 cells; no bound at 42 of 441 points (|rho^2 - 1| too small)
+
+28/27 cell with the experimental constants: all matches with 28 graphene cells, eps = 0.1 %
+  12 matches, 12 isotropic, angles mod 60: [10.893, 49.107]
+
+Proposition 8, exact criterion, eps = 0.1 %, against enumeration up to min_cells_1 + 3 cells of layer 1
+  graphene/MoS2: bound n1 >= 28, n2 >= 17; smallest n1 found up to 31: None
+  graphene/WSe2: bound n1 >= 16, n2 >= 9; smallest n1 found up to 19: 16
+  hBN/MoS2: bound n1 >= 35, n2 >= 22; smallest n1 found up to 38: None
+  graphene/hBN: bound n1 >= 28, n2 >= 27; smallest n1 found up to 31: 28

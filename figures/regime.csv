@@ -1,0 +1,12 @@
+pair,eps,area,lambda,generic_found,generic_predicted,isotropic_found,isotropic_predicted
+graphene/hBN,0.005,400,0.3745,0,65.49,84,95.76
+MoS2/WSe2,0.01,600,0.6679,108,331.18,150,152.28
+phosphorene/phosphorene,0.02,600,0.8275,606,390.1,2,
+phosphorene/phosphorene,0.04,400,1.1033,706,616.45,2,
+MoS2/WSe2,0.03,400,1.3359,882,1766.3,150,203.03
+phosphorene/MoS2,0.03,500,1.3393,1518,1784.45,0,
+graphene/MoS2,0.02,500,1.4842,2556,4036.86,324,375.93
+graphene/hBN,0.01,800,1.4982,5040,8382.61,726,766.1
+graphene/hBN,0.02,500,1.8727,13230,10232.67,552,598.52
+graphene/hBN,0.01,500,0.9364,486,1279.08,258,299.26
+graphene/MoS2,0.04,400,2.3747,13428,13227.98,564,481.19

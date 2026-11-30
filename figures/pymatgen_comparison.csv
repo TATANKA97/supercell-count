@@ -1,0 +1,4 @@
+pair,area,pymatgen_tol,pymatgen_matches,pymatgen_primitive,pymatgen_reflected,pymatgen_classes,our_eps,our_matches,our_classes,pymatgen_classes_not_in_ours,our_classes_not_in_pymatgen,of_which_pass_pymatgen_criterion,smallest_area_pymatgen,smallest_area_ours,seconds_pymatgen,seconds_ours
+graphene/hBN,400,0.01,171,135,64,13,0.011673,390,16,0,3,0,146.946,146.946,60.5,3.7
+MoS2/WSe2,500,0.01,98,13,4,4,0.008116,78,4,0,0,0,112.45,112.45,20.7,0.7
+graphene/MoS2,300,0.02,480,359,177,14,0.02582,882,22,0,8,0,62.977,62.977,8.4,5.3

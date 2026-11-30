@@ -1,0 +1,38 @@
+{'pair': 'Z2 / oblique', 'eps': 0.05, 'area': 20, 'lambda': 0.993, 'found': 636, 'isotropic_found': 0, 'predicted': 618.0, 'ratio_all': 1.029, 'ratio_generic': 1.029, 'seconds': 1}
+{'pair': 'Z2 / oblique', 'eps': 0.05, 'area': 30, 'lambda': 1.49, 'found': 3408, 'isotropic_found': 0, 'predicted': 3128.5, 'ratio_all': 1.089, 'ratio_generic': 1.089, 'seconds': 5}
+{'pair': 'Z2 / oblique', 'eps': 0.05, 'area': 40, 'lambda': 1.986, 'found': 10720, 'isotropic_found': 0, 'predicted': 9887.6, 'ratio_all': 1.084, 'ratio_generic': 1.084, 'seconds': 12}
+{'pair': 'Z2 / oblique', 'eps': 0.05, 'area': 50, 'lambda': 2.483, 'found': 25788, 'isotropic_found': 0, 'predicted': 24139.6, 'ratio_all': 1.068, 'ratio_generic': 1.068, 'seconds': 29}
+{'pair': 'Z2 / oblique', 'eps': 0.05, 'area': 60, 'lambda': 2.979, 'found': 53420, 'isotropic_found': 0, 'predicted': 50055.9, 'ratio_all': 1.067, 'ratio_generic': 1.067, 'seconds': 77}
+{'pair': 'oblique / oblique', 'eps': 0.05, 'area': 20, 'lambda': 0.786, 'found': 274, 'isotropic_found': 0, 'predicted': 242.1, 'ratio_all': 1.132, 'ratio_generic': 1.132, 'seconds': 1}
+{'pair': 'oblique / oblique', 'eps': 0.05, 'area': 30, 'lambda': 1.178, 'found': 1354, 'isotropic_found': 0, 'predicted': 1225.7, 'ratio_all': 1.105, 'ratio_generic': 1.105, 'seconds': 2}
+{'pair': 'oblique / oblique', 'eps': 0.05, 'area': 40, 'lambda': 1.571, 'found': 4340, 'isotropic_found': 0, 'predicted': 3873.9, 'ratio_all': 1.12, 'ratio_generic': 1.12, 'seconds': 7}
+{'pair': 'oblique / oblique', 'eps': 0.05, 'area': 50, 'lambda': 1.964, 'found': 10760, 'isotropic_found': 0, 'predicted': 9457.7, 'ratio_all': 1.138, 'ratio_generic': 1.138, 'seconds': 21}
+{'pair': 'Z2 / hexagonal x 1.07', 'eps': 0.05, 'area': 20, 'lambda': 1.004, 'found': 480, 'isotropic_found': 0, 'predicted': 646.5, 'ratio_all': 0.743, 'ratio_generic': 0.743, 'seconds': 1}
+{'pair': 'Z2 / hexagonal x 1.07', 'eps': 0.05, 'area': 30, 'lambda': 1.506, 'found': 2436, 'isotropic_found': 0, 'predicted': 3272.7, 'ratio_all': 0.744, 'ratio_generic': 0.744, 'seconds': 12}
+{'pair': 'Z2 / hexagonal x 1.07', 'eps': 0.05, 'area': 40, 'lambda': 2.009, 'found': 8736, 'isotropic_found': 0, 'predicted': 10343.3, 'ratio_all': 0.845, 'ratio_generic': 0.845, 'seconds': 20}
+{'pair': 'Z2 / hexagonal x 1.07', 'eps': 0.05, 'area': 50, 'lambda': 2.511, 'found': 21336, 'isotropic_found': 0, 'predicted': 25252.2, 'ratio_all': 0.845, 'ratio_generic': 0.845, 'seconds': 35}
+{'pair': 'Z2 / hexagonal x 1.07', 'eps': 0.05, 'area': 60, 'lambda': 3.013, 'found': 45300, 'isotropic_found': 0, 'predicted': 52363.1, 'ratio_all': 0.865, 'ratio_generic': 0.865, 'seconds': 70}
+{'pair': 'Z2 / 1.07 Z[sqrt-2]', 'eps': 0.05, 'area': 20, 'lambda': 0.786, 'found': 156, 'isotropic_found': 0, 'predicted': 242.4, 'ratio_all': 0.644, 'ratio_generic': 0.644, 'seconds': 1}
+{'pair': 'Z2 / 1.07 Z[sqrt-2]', 'eps': 0.05, 'area': 30, 'lambda': 1.179, 'found': 1068, 'isotropic_found': 0, 'predicted': 1227.3, 'ratio_all': 0.87, 'ratio_generic': 0.87, 'seconds': 2}
+{'pair': 'Z2 / 1.07 Z[sqrt-2]', 'eps': 0.05, 'area': 40, 'lambda': 1.572, 'found': 3604, 'isotropic_found': 0, 'predicted': 3878.7, 'ratio_all': 0.929, 'ratio_generic': 0.929, 'seconds': 12}
+{'pair': 'Z2 / 1.07 Z[sqrt-2]', 'eps': 0.05, 'area': 50, 'lambda': 1.965, 'found': 8840, 'isotropic_found': 0, 'predicted': 9469.6, 'ratio_all': 0.934, 'ratio_generic': 0.934, 'seconds': 23}
+{'pair': 'Z2 / 1.07 Z[sqrt-5]', 'eps': 0.05, 'area': 20, 'lambda': 0.625, 'found': 128, 'isotropic_found': 0, 'predicted': 97.0, 'ratio_all': 1.32, 'ratio_generic': 1.32, 'seconds': 2}
+{'pair': 'Z2 / 1.07 Z[sqrt-5]', 'eps': 0.05, 'area': 30, 'lambda': 0.937, 'found': 520, 'isotropic_found': 0, 'predicted': 490.9, 'ratio_all': 1.059, 'ratio_generic': 1.059, 'seconds': 2}
+{'pair': 'Z2 / 1.07 Z[sqrt-5]', 'eps': 0.05, 'area': 40, 'lambda': 1.25, 'found': 1540, 'isotropic_found': 0, 'predicted': 1551.5, 'ratio_all': 0.993, 'ratio_generic': 0.993, 'seconds': 6}
+{'pair': 'Z2 / 1.07 Z[sqrt-5]', 'eps': 0.05, 'area': 50, 'lambda': 1.562, 'found': 3876, 'isotropic_found': 0, 'predicted': 3787.8, 'ratio_all': 1.023, 'ratio_generic': 1.023, 'seconds': 5}
+{'pair': 'phosphorene twisted', 'eps': 0.05, 'area': 20, 'lambda': 0.756, 'found': 272, 'isotropic_found': 2, 'predicted': 207.3, 'ratio_all': 1.312, 'ratio_generic': 1.303, 'seconds': 0}
+{'pair': 'phosphorene twisted', 'eps': 0.05, 'area': 30, 'lambda': 1.134, 'found': 1184, 'isotropic_found': 2, 'predicted': 1049.2, 'ratio_all': 1.128, 'ratio_generic': 1.127, 'seconds': 1}
+{'pair': 'phosphorene twisted', 'eps': 0.05, 'area': 40, 'lambda': 1.511, 'found': 4328, 'isotropic_found': 2, 'predicted': 3316.1, 'ratio_all': 1.305, 'ratio_generic': 1.305, 'seconds': 6}
+{'pair': 'phosphorene twisted', 'eps': 0.05, 'area': 50, 'lambda': 1.889, 'found': 9328, 'isotropic_found': 2, 'predicted': 8095.9, 'ratio_all': 1.152, 'ratio_generic': 1.152, 'seconds': 12}
+{'pair': 'phosphorene twisted', 'eps': 0.05, 'area': 60, 'lambda': 2.267, 'found': 20168, 'isotropic_found': 2, 'predicted': 16787.6, 'ratio_all': 1.201, 'ratio_generic': 1.201, 'seconds': 26}
+{'pair': 'phosphorene twisted', 'eps': 0.03, 'area': 20, 'lambda': 0.453, 'found': 72, 'isotropic_found': 2, 'predicted': 44.8, 'ratio_all': 1.608, 'ratio_generic': 1.564, 'seconds': 0}
+{'pair': 'phosphorene twisted', 'eps': 0.03, 'area': 30, 'lambda': 0.68, 'found': 264, 'isotropic_found': 2, 'predicted': 226.6, 'ratio_all': 1.165, 'ratio_generic': 1.156, 'seconds': 1}
+{'pair': 'phosphorene twisted', 'eps': 0.03, 'area': 40, 'lambda': 0.907, 'found': 912, 'isotropic_found': 2, 'predicted': 716.3, 'ratio_all': 1.273, 'ratio_generic': 1.27, 'seconds': 2}
+{'pair': 'phosphorene twisted', 'eps': 0.03, 'area': 50, 'lambda': 1.134, 'found': 2216, 'isotropic_found': 2, 'predicted': 1748.7, 'ratio_all': 1.267, 'ratio_generic': 1.266, 'seconds': 6}
+{'pair': 'phosphorene twisted', 'eps': 0.03, 'area': 60, 'lambda': 1.36, 'found': 5150, 'isotropic_found': 2, 'predicted': 3626.1, 'ratio_all': 1.42, 'ratio_generic': 1.42, 'seconds': 12}
+{'rho': 1.0018, 'eps': 0.002, 'X': 1500, 'found': 2453.0, 'predicted': 2550.64, 'ratio': 0.9617, 'seconds': 2}
+{'rho': 1.0175, 'eps': 0.005, 'X': 1000, 'found': 2741.0, 'predicted': 2747.26, 'ratio': 0.9977, 'seconds': 1}
+{'rho': 1.0175, 'eps': 0.01, 'X': 800, 'found': 3527.0, 'predicted': 3516.49, 'ratio': 1.003, 'seconds': 1}
+{'rho': 1.04, 'eps': 0.01, 'X': 800, 'found': 3447.0, 'predicted': 3365.98, 'ratio': 1.0241, 'seconds': 1}
+{'rho': 1.1, 'eps': 0.01, 'X': 800, 'found': 3028.0, 'predicted': 3008.8, 'ratio': 1.0064, 'seconds': 1}
+{'rho': 1.25, 'eps': 0.01, 'X': 800, 'found': 2343.0, 'predicted': 2330.01, 'ratio': 1.0056, 'seconds': 2}

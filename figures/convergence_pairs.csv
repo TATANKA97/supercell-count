@@ -1,0 +1,8 @@
+pair,eps,area,lambda,found,predicted,excess,lambda_times_excess,seconds
+oblique A / oblique B,0.05,46.43,2.0,10146,10168.5,-0.00221,-0.0044,17
+oblique A / oblique B,0.05,69.64,3.0,50480,51478.0,-0.01939,-0.0582,70
+oblique A / oblique B,0.05,92.86,4.0,161176,162695.8,-0.00934,-0.0374,176
+oblique A / oblique B,0.05,116.07,5.0,394004,397206.5,-0.00806,-0.0403,419
+oblique A / oblique B,0.02,116.07,2.0,22998,25421.2,-0.09532,-0.1906,103
+oblique A / oblique B,0.02,174.11,3.0,120944,128694.9,-0.06023,-0.1807,208
+oblique A / oblique B,0.02,232.14,4.0,386144,406739.5,-0.05064,-0.2025,693

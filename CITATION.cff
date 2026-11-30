@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article below."
+title: "supercell-count"
+version: 1.0.0
+date-released: 2026-11-30
+license: MIT
+authors:
+  - family-names: "Cappiello"
+    given-names: "Filippo"
+    orcid: "https://orcid.org/0009-0004-2179-5022"
+repository-code: "https://github.com/TATANKA97/supercell-count"
+preferred-citation:
+  type: article
+  title: "How many near-commensurate supercells do two-dimensional bilayers have?"
+  authors:
+    - family-names: "Cappiello"
+      given-names: "Filippo"
+      orcid: "https://orcid.org/0009-0004-2179-5022"
+  year: 2026
+  doi: "10.5281/zenodo.24686502"
+  notes: "Preprint, not yet peer reviewed."

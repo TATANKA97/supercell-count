@@ -1,0 +1,7 @@
+{'pair': 'oblique A / oblique B', 'eps': 0.05, 'area': 46.43, 'lambda': 2.0, 'found': 10146, 'predicted': 10168.5, 'excess': -0.00221, 'lambda_times_excess': -0.0044, 'seconds': 17}
+{'pair': 'oblique A / oblique B', 'eps': 0.05, 'area': 69.64, 'lambda': 3.0, 'found': 50480, 'predicted': 51478.0, 'excess': -0.01939, 'lambda_times_excess': -0.0582, 'seconds': 70}
+{'pair': 'oblique A / oblique B', 'eps': 0.05, 'area': 92.86, 'lambda': 4.0, 'found': 161176, 'predicted': 162695.8, 'excess': -0.00934, 'lambda_times_excess': -0.0374, 'seconds': 176}
+{'pair': 'oblique A / oblique B', 'eps': 0.05, 'area': 116.07, 'lambda': 5.0, 'found': 394004, 'predicted': 397206.5, 'excess': -0.00806, 'lambda_times_excess': -0.0403, 'seconds': 419}
+{'pair': 'oblique A / oblique B', 'eps': 0.02, 'area': 116.07, 'lambda': 2.0, 'found': 22998, 'predicted': 25421.2, 'excess': -0.09532, 'lambda_times_excess': -0.1906, 'seconds': 103}
+{'pair': 'oblique A / oblique B', 'eps': 0.02, 'area': 174.11, 'lambda': 3.0, 'found': 120944, 'predicted': 128694.9, 'excess': -0.06023, 'lambda_times_excess': -0.1807, 'seconds': 208}
+{'pair': 'oblique A / oblique B', 'eps': 0.02, 'area': 232.14, 'lambda': 4.0, 'found': 386144, 'predicted': 406739.5, 'excess': -0.05064, 'lambda_times_excess': -0.2025, 'seconds': 693}

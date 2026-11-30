@@ -1,0 +1,6 @@
+pair,eps,area,lambda,found,predicted,excess,lambda_times_excess,seconds
+oblique C / oblique D,0.05,50.91,2.0,10760,10168.5,0.05817,0.1163,11
+oblique C / oblique D,0.05,76.37,3.0,53972,51478.0,0.04845,0.1453,26
+oblique C / oblique D,0.05,101.83,4.0,171150,162695.8,0.05196,0.2079,100
+oblique C / oblique D,0.05,127.29,5.0,419316,397206.5,0.05566,0.2783,226
+oblique C / oblique D,0.02,127.29,2.0,27328,25421.2,0.07501,0.15,122

@@ -1,0 +1,5 @@
+{'pair': 'oblique C / oblique D', 'eps': 0.05, 'area': 50.91, 'lambda': 2.0, 'found': 10760, 'predicted': 10168.5, 'excess': 0.05817, 'lambda_times_excess': 0.1163, 'seconds': 11}
+{'pair': 'oblique C / oblique D', 'eps': 0.05, 'area': 76.37, 'lambda': 3.0, 'found': 53972, 'predicted': 51478.0, 'excess': 0.04845, 'lambda_times_excess': 0.1453, 'seconds': 26}
+{'pair': 'oblique C / oblique D', 'eps': 0.05, 'area': 101.83, 'lambda': 4.0, 'found': 171150, 'predicted': 162695.8, 'excess': 0.05196, 'lambda_times_excess': 0.2079, 'seconds': 100}
+{'pair': 'oblique C / oblique D', 'eps': 0.05, 'area': 127.29, 'lambda': 5.0, 'found': 419316, 'predicted': 397206.5, 'excess': 0.05566, 'lambda_times_excess': 0.2783, 'seconds': 226}
+{'pair': 'oblique C / oblique D', 'eps': 0.02, 'area': 127.29, 'lambda': 2.0, 'found': 27328, 'predicted': 25421.2, 'excess': 0.07501, 'lambda_times_excess': 0.15, 'seconds': 122}

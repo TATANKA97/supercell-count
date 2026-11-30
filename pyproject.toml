@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "supercell-count"
+version = "1.0.0"
+description = "Counting formulas and enumeration of near-commensurate supercells of two-dimensional bilayers"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22"]
+authors = [{ name = "Filippo Cappiello" }]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+compare = ["pymatgen>=2024.1.1"]
+
+[project.scripts]
+supercell-count = "supercell_count.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.urls]
+Repository = "https://github.com/TATANKA97/supercell-count"

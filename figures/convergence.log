@@ -1,0 +1,25 @@
+{'eps': 0.05, 'area': 30, 'lambda': 1.49, 'found': 3408, 'predicted': 3128.5, 'ratio': 1.08934, 'seconds': 4}
+{'eps': 0.05, 'area': 40, 'lambda': 1.986, 'found': 10720, 'predicted': 9887.6, 'ratio': 1.08419, 'seconds': 15}
+{'eps': 0.05, 'area': 50, 'lambda': 2.483, 'found': 25788, 'predicted': 24139.6, 'ratio': 1.06829, 'seconds': 30}
+{'eps': 0.05, 'area': 60, 'lambda': 2.979, 'found': 53420, 'predicted': 50055.9, 'ratio': 1.06721, 'seconds': 34}
+{'eps': 0.05, 'area': 70, 'lambda': 3.476, 'found': 97212, 'predicted': 92734.8, 'ratio': 1.04828, 'seconds': 62}
+{'eps': 0.05, 'area': 80, 'lambda': 3.972, 'found': 165300, 'predicted': 158201.4, 'ratio': 1.04487, 'seconds': 73}
+{'eps': 0.05, 'area': 90, 'lambda': 4.469, 'found': 264120, 'predicted': 253408.1, 'ratio': 1.04227, 'seconds': 96}
+{'eps': 0.05, 'area': 100, 'lambda': 4.965, 'found': 400416, 'predicted': 386234.0, 'ratio': 1.03672, 'seconds': 128}
+{'eps': 0.05, 'area': 115, 'lambda': 5.71, 'found': 692252, 'predicted': 675525.6, 'ratio': 1.02476, 'seconds': 206}
+{'eps': 0.05, 'area': 130, 'lambda': 6.455, 'found': 1131628, 'predicted': 1103122.9, 'ratio': 1.02584, 'seconds': 133}
+{'eps': 0.05, 'area': 145, 'lambda': 7.199, 'found': 1746856, 'predicted': 1707349.7, 'ratio': 1.02314, 'seconds': 290}
+{'eps': 0.02, 'area': 75, 'lambda': 1.49, 'found': 8512, 'predicted': 7821.2, 'ratio': 1.08832, 'seconds': 11}
+{'eps': 0.02, 'area': 100, 'lambda': 1.986, 'found': 26528, 'predicted': 24719.0, 'ratio': 1.07318, 'seconds': 76}
+{'eps': 0.02, 'area': 125, 'lambda': 2.483, 'found': 63040, 'predicted': 60349.1, 'ratio': 1.04459, 'seconds': 84}
+{'eps': 0.02, 'area': 150, 'lambda': 2.979, 'found': 130440, 'predicted': 125139.8, 'ratio': 1.04235, 'seconds': 202}
+{'eps': 0.02, 'area': 175, 'lambda': 3.476, 'found': 238924, 'predicted': 231836.9, 'ratio': 1.03057, 'seconds': 204}
+{'eps': 0.02, 'area': 200, 'lambda': 3.972, 'found': 406012, 'predicted': 395503.6, 'ratio': 1.02657, 'seconds': 280}
+{'eps': 0.02, 'area': 250, 'lambda': 4.965, 'found': 986200, 'predicted': 965584.9, 'ratio': 1.02135, 'seconds': 506}
+{'eps': 0.02, 'area': 300, 'lambda': 5.958, 'found': 2044484, 'predicted': 2002236.9, 'ratio': 1.0211, 'seconds': 1212}
+0.05 delta 1.06 +- 0.08 n 10 [(40, 8.42), (50, 6.83), (60, 6.72), (70, 4.83), (80, 4.49), (90, 4.23), (100, 3.67), (115, 2.48), (130, 2.58), (145, 2.31)]
+0.02 delta 1.14 +- 0.13 n 7 [(100, 7.32), (125, 4.46), (150, 4.24), (175, 3.06), (200, 2.66), (250, 2.13), (300, 2.11)]
+0.01 [(200, 10.06), (300, 6.69)]
+0.05 [('40', 0.167), ('50', 0.17), ('60', 0.2), ('70', 0.168), ('80', 0.178), ('90', 0.189), ('100', 0.182), ('115', 0.141), ('130', 0.167), ('145', 0.167)]
+0.02 [('100', 0.145), ('125', 0.111), ('150', 0.126), ('175', 0.106), ('200', 0.106), ('250', 0.106), ('300', 0.126)]
+0.01 [('200', 0.2), ('300', 0.199)]

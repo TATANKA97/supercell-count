@@ -1,0 +1,5 @@
+pair,eps,area,lambda,found,predicted,excess,lambda_times_excess,seconds
+hexagonal / oblique E,0.05,41.92,2.0,9782,10168.5,-0.03801,-0.076,13
+hexagonal / oblique E,0.05,62.88,3.0,50340,51478.0,-0.02211,-0.0663,40
+hexagonal / oblique E,0.05,83.84,4.0,158756,162695.8,-0.02422,-0.0969,129
+hexagonal / oblique E,0.05,104.8,5.0,400024,397206.5,0.00709,0.0355,307
