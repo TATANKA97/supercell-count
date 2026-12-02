@@ -70,7 +70,7 @@ primitive matches, as `examples/compare_pymatgen.py` does.
   (Theorem 8) stays within 15 % for `eps <= 0.01`, and isotropic matches are the majority up to
   `lambda ~ 0.7` but not at 0.94; for `1 <= lambda < 2` the generic count was off by -51 % to +28 % on
   real pairs; for `2 <= lambda <= 5` it was within -10 % / +9 % for lattices without special symmetry
-  (within -5 % / +6 % for `lambda >= 4`) and between -20 % and +19 % for symmetric ones. The sign of the
+  (within -5 % / +5 % for `lambda >= 4`) and between -20 % and +19 % for symmetric ones. The sign of the
   deviation depends on the pair. `lambda` is an indicator, not a correction: pairs with the same `lambda`
   can differ.
 * **Compare at the effective area.** An enumeration counts whole cells, `n1 <= floor(A/a1)`; compare it

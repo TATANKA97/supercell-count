@@ -1,7 +1,7 @@
 {'pair': 'graphene/hBN', 'eps': 0.005, 'area': 400, 'lambda': 0.3745, 'generic_found': 0, 'generic_predicted': 65.49, 'isotropic_found': 84, 'isotropic_predicted': 95.76}
 {'pair': 'MoS2/WSe2', 'eps': 0.01, 'area': 600, 'lambda': 0.6679, 'generic_found': 108, 'generic_predicted': 331.18, 'isotropic_found': 150, 'isotropic_predicted': 152.28}
 {'pair': 'phosphorene/phosphorene', 'eps': 0.02, 'area': 600, 'lambda': 0.8275, 'generic_found': 606, 'generic_predicted': 390.1, 'isotropic_found': 2, 'isotropic_predicted': ''}
-{'pair': 'phosphorene/phosphorene', 'eps': 0.04, 'area': 400, 'lambda': 1.1033, 'generic_found': 706, 'generic_predicted': 616.45, 'isotropic_found': 2, 'isotropic_predicted': ''}
+{'pair': 'phosphorene/phosphorene', 'eps': 0.04, 'area': 400, 'lambda': 1.1033, 'generic_found': 712, 'generic_predicted': 616.45, 'isotropic_found': 2, 'isotropic_predicted': ''}
 {'pair': 'MoS2/WSe2', 'eps': 0.03, 'area': 400, 'lambda': 1.3359, 'generic_found': 882, 'generic_predicted': 1766.3, 'isotropic_found': 150, 'isotropic_predicted': 203.03}
 {'pair': 'phosphorene/MoS2', 'eps': 0.03, 'area': 500, 'lambda': 1.3393, 'generic_found': 1518, 'generic_predicted': 1784.45, 'isotropic_found': 0, 'isotropic_predicted': ''}
 {'pair': 'graphene/MoS2', 'eps': 0.02, 'area': 500, 'lambda': 1.4842, 'generic_found': 2556, 'generic_predicted': 4036.86, 'isotropic_found': 324, 'isotropic_predicted': 375.93}

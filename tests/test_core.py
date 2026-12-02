@@ -77,9 +77,9 @@ def _brute_force(l1, l2, eps, area, kind='spectral', slack=1.0):
                 w, V = np.linalg.eigh(T.T @ T)
                 E = V @ np.diag(np.sqrt(w)) @ V.T - np.eye(2)
                 if kind == 'spectral':
-                    good = np.max(np.abs(np.sqrt(w) - 1)) <= eps
+                    good = np.max(np.abs(np.sqrt(w) - 1)) <= eps * (1 + 1e-12)
                 else:
-                    good = np.max(np.abs(E)) <= eps
+                    good = np.max(np.abs(E)) <= eps * (1 + 1e-12)
                 if good and _is_primitive(M, N.astype(np.int64)):
                     count += 1
     return count
@@ -338,3 +338,12 @@ def test_reduce_matches_rejects_bad_input():
         reduce_matches(l1, l2, [([[1.0, 0.0], [2.0, 0.0]], [[1.0, 0.0], [0.0, 1.0]])])
     with pytest.raises(ValueError, match='shape'):
         reduce_matches(l1, l2, [([1.0, 0.0, 0.0], [[1.0, 0.0], [0.0, 1.0]])])
+
+
+@pytest.mark.parametrize('area', [-5.0, 0.0, float('nan'), float('inf'), None])
+def test_invalid_area_rejected(area):
+    from supercell_count.core import count_matches
+    l1, l2 = (1.0, 1.0, 90.0), (1.03, 1.0, 90.0)
+    for f in (enumerate_matches, count_matches, predict):
+        with pytest.raises(ValueError, match='area'):
+            f(l1, l2, 0.02, area)

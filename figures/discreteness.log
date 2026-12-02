@@ -76,7 +76,7 @@ Real pairs (spectral tolerance): generic, then isotropic
   MoS2/WSe2 eps=0.01                 A=  600.00 n1<=   69  raw  0.326  corrected  0.324  lambda 0.6679
       isotropic                      A=  600.00 n1<=   69  raw  0.985  corrected  0.981
   phosphorene/phosphorene eps=0.02   A=  600.00 n1<=   41  raw  1.553  corrected  1.535  lambda 0.8275
-  phosphorene/phosphorene eps=0.04   A=  400.00 n1<=   27  raw  1.145  corrected  1.159  lambda 1.1033
+  phosphorene/phosphorene eps=0.04   A=  400.00 n1<=   27  raw  1.155  corrected  1.169  lambda 1.1033
   MoS2/WSe2 eps=0.03                 A=  400.00 n1<=   46  raw  0.499  corrected  0.488  lambda 1.3359
       isotropic                      A=  400.00 n1<=   46  raw  0.739  corrected  0.731
   phosphorene/MoS2 eps=0.03          A=  500.00 n1<=   34  raw  0.851  corrected  0.849  lambda 1.3393

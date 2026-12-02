@@ -35,7 +35,7 @@ for name, (ag, ah) in CONSTANTS.items():
     # enumeration just above the bound: the smallest match, any strain, any angle
     found = enumerate_matches(l1, l2, EPS, a1 * (b['size_bound_other'] + 2) + 1e-6)
     small = f'{found[0].area / a1:.0f} graphene cells, theta {found[0].theta % 60:.3f}' if found else 'none'
-    print(f'  {name:28s} 28/27 cell: {100 * e28:+.4f} %;  Prop. 8: hBN >= {b["size_bound"]}, graphene >= '
+    print(f'  {name:28s} 28/27 cell: {100 * e28:+.4f} %;  Prop. 9: hBN >= {b["size_bound"]}, graphene >= '
           f'{b["size_bound_other"]};  smallest found up to {b["size_bound_other"] + 2} graphene cells: {small};  '
           f'aligned {n}x{n} on {m}x{m} ({100 * (m * float(rho) / n - 1):+.4f} %, {2 * n * n + 2 * m * m} atoms)')
 

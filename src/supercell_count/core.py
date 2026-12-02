@@ -172,6 +172,7 @@ def predict(l1, l2, eps, area, kind='spectral', discrete=False, min_length=None,
                         when the cell areas differ by more than the tolerance allows; size_bound_other = +1
     """
     _strain_radius(eps, kind)            # validates eps and kind
+    _check_area(area)
     a1, a2 = cell_area(*l1), cell_area(*l2)
     lam = eps * area / math.sqrt(a1 * a2)
     if discrete:
@@ -357,6 +358,16 @@ def _ext_gcd(c, d):
     return x0, y0
 
 
+def _check_area(area):
+    """The area bound must be a finite positive number (otherwise an enumeration would return nothing silently)."""
+    try:
+        ok = math.isfinite(area) and area > 0
+    except TypeError:
+        ok = False
+    if not ok:
+        raise ValueError(f'area = {area!r}: need a finite positive number (angstrom^2)')
+
+
 def _strain_radius(eps, kind):
     """Bound on the principal strains implied by the tolerance: eps (spectral), 2 eps (cube, |E_ij| <= eps).
 
@@ -405,6 +416,7 @@ def enumerate_matches(l1, l2, eps, area, kind='spectral'):
     B2 = lattice_basis(*l2)
     a1 = abs(np.linalg.det(B1))
     e = _strain_radius(eps, kind)
+    _check_area(area)
     B2inv = np.linalg.inv(B2)
     nmax = int(area / a1 + 1e-9)
     R1 = (1 + e) * math.sqrt(2 * nmax * a1 / math.sqrt(3)) * (1 + 1e-9)   # shortest vector of a 2D lattice
@@ -448,9 +460,9 @@ def enumerate_matches(l1, l2, eps, area, kind='spectral'):
                 m = (E[0, 0] + E[1, 1]) / 2
                 r = math.hypot((E[0, 0] - E[1, 1]) / 2, E[0, 1])
                 if kind == 'spectral':
-                    good = abs(m) + r <= eps
+                    good = abs(m) + r <= eps * (1 + 1e-12)
                 else:
-                    good = abs(E[0, 0]) <= eps and abs(E[1, 1]) <= eps and abs(E[0, 1]) <= eps
+                    good = max(abs(E[0, 0]), abs(E[1, 1]), abs(E[0, 1])) <= eps * (1 + 1e-12)
                 if not good:
                     continue
                 N = np.column_stack([ints2[k], c]).astype(np.int64)
@@ -471,6 +483,7 @@ def count_matches(l1, l2, eps, area, kind='spectral'):
     B2 = lattice_basis(*l2)
     a1 = abs(np.linalg.det(B1))
     e = _strain_radius(eps, kind)
+    _check_area(area)
     B2inv = np.linalg.inv(B2)
     nmax = int(area / a1 + 1e-9)
     R1 = (1 + e) * math.sqrt(2 * nmax * a1 / math.sqrt(3)) * (1 + 1e-9)
@@ -519,9 +532,9 @@ def count_matches(l1, l2, eps, area, kind='spectral'):
         if kind == 'spectral':
             m = (E[:, 0, 0] + E[:, 1, 1]) / 2
             r = np.hypot((E[:, 0, 0] - E[:, 1, 1]) / 2, E[:, 0, 1])
-            good = np.abs(m) + r <= eps
+            good = np.abs(m) + r <= eps * (1 + 1e-12)
         else:
-            good = (np.abs(E[:, 0, 0]) <= eps) & (np.abs(E[:, 1, 1]) <= eps) & (np.abs(E[:, 0, 1]) <= eps)
+            good = np.maximum(np.maximum(np.abs(E[:, 0, 0]), np.abs(E[:, 1, 1])), np.abs(E[:, 0, 1])) <= eps * (1 + 1e-12)
         good &= (T[:, 0, 0] * T[:, 1, 1] - T[:, 0, 1] * T[:, 1, 0]) > 0     # reflections are not matches
         if not good.any():
             continue
