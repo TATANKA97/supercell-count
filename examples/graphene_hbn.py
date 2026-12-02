@@ -39,7 +39,12 @@ for name, (ag, ah) in CONSTANTS.items():
           f'{b["size_bound_other"]};  smallest found up to {b["size_bound_other"] + 2} graphene cells: {small};  '
           f'aligned {n}x{n} on {m}x{m} ({100 * (m * float(rho) / n - 1):+.4f} %, {2 * n * n + 2 * m * m} atoms)')
 
-print('\nMoS2/WS2, eps = 0.05 %: Proposition 9 on a 21 x 21 grid of +-0.01 angstrom around 3.1604 / 3.1532')
+ag = CONSTANTS['Howe 2003 / Paszkowicz 2002'][0]
+print('  h-BN constants of Paszkowicz 2002 (Tab. 1), mostly 2.5038-2.505 A, with graphene ' + str(ag) + ': 28/27 cell '
+      + ', '.join(f'{100 * (math.sqrt(27 / 28) * ah / ag - 1):+.4f} % at {ah}' for ah in (2.5038, 2.505)))
+
+print('\nMoS2/WS2, eps = 0.05 %: Proposition 9 (bound on the layer with the larger cell) on a 21 x 21 grid of '
+      '+-0.01 angstrom around 3.1604 / 3.1532')
 vals, none = [], 0
 for i in range(-10, 11):
     for j in range(-10, 11):

@@ -48,3 +48,21 @@ def test_every_primitive_zsl_match_is_enumerated():
     ours = {_key(x.area, x.e_min, x.e_max) for x in enumerate_matches(l1, l2, eps, 400.0 + 1e-6)}
     prim = {_key(a, e1, e2) for a, e1, e2, p in Z if p}
     assert prim and prim <= ours
+
+
+def test_reduce_matches_on_raw_zsl_output():
+    """reduce_matches on the film/substrate vectors exactly as ZSL returns them: every reduced match is a
+    primitive match of our enumeration, and the counts of the reduction add up."""
+    from supercell_count import reduce_matches
+    l1, l2 = MATERIALS['MoS2'], MATERIALS['WSe2']
+    B1, B2 = lattice_basis(*l1), lattice_basis(*l2)
+    v = lambda B: [np.array([B[0, 0], B[1, 0], 0.0]), np.array([B[0, 1], B[1, 1], 0.0])]
+    gen = zsl.ZSLGenerator(max_area_ratio_tol=0.09, max_area=400.0, max_length_tol=0.01, max_angle_tol=0.01)
+    pairs = [([u[:2] for u in m.film_sl_vectors], [u[:2] for u in m.substrate_sl_vectors]) for m in gen(v(B1), v(B2))]
+    red = reduce_matches(l1, l2, pairs)
+    R = red['matches']
+    assert R and red['non_primitive'] > 0 and red['reflected'] > 0
+    assert red['input'] - red['reflected'] - red['duplicates'] == len(R)
+    eps = max(x.max_strain for x in R) + 1e-9
+    ours = {x.canonical() for x in enumerate_matches(l1, l2, eps, 400.0 + 1e-6)}
+    assert all(x.canonical() in ours for x in R)

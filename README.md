@@ -70,9 +70,14 @@ primitive matches, as `examples/compare_pymatgen.py` does.
   (Theorem 8) stays within 15 % for `eps <= 0.01`, and isotropic matches are the majority up to
   `lambda ~ 0.7` but not at 0.94; for `1 <= lambda < 2` the generic count was off by -51 % to +28 % on
   real pairs; for `2 <= lambda <= 5` it was within -10 % / +9 % for lattices without special symmetry
-  (within -5 % / +5 % for `lambda >= 4`) and between -20 % and +19 % for symmetric ones. The sign of the
+  (within -5 % / +6 % for `lambda >= 4`) and between -20 % and +19 % for symmetric ones. The sign of the
   deviation depends on the pair. `lambda` is an indicator, not a correction: pairs with the same `lambda`
-  can differ.
+  can differ. These bands come from tests with `eps >= 1 %`; at fixed `lambda` the deviation grows as `eps`
+  decreases.
+* When the primitive cells themselves match within the tolerance (`unit_cell_match` in `predict`, and a
+  warning in the CLI: for nearly equal layers, `eps` above the lattice mismatch), matches cluster near that
+  map and the generic count fails even at `lambda > 2` (by +23 % and +44 % at `lambda ~ 2.5` for
+  graphene/hBN in the article).
 * **Compare at the effective area.** An enumeration counts whole cells, `n1 <= floor(A/a1)`; compare it
   with the formulas at `A_eff = (floor(A/a1) + 1/2) a1` (`predict(..., discrete=True)`), otherwise small
   cells show a spurious deviation of up to about `+-2 a1/A` (`examples/discreteness.py`).
@@ -92,7 +97,8 @@ primitive matches, as `examples/compare_pymatgen.py` does.
 * `reduce_matches(l1, l2, pairs)`: reduces the raw output of a supercell search (pairs of film and substrate
   supercell vectors, e.g. `m.film_sl_vectors`, `m.substrate_sl_vectors` from pymatgen's `ZSLGenerator`) to
   distinct primitive matches: non-primitive ones are replaced by their saturation, duplicates merged, reflected
-  pairings counted and dropped. Tested on synthetic lists built from the enumeration, not yet on pymatgen output.
+  pairings counted and dropped. Tested on synthetic lists built from the enumeration and on the raw output of pymatgen
+  (`examples/reduce_pymatgen.py`).
 * `examples/compare_pymatgen.py`: removes non-primitive multiples, repeated shapes and reflected pairings
   from lattice-matching output and compares classes (area, principal strains).
 * `predict`: expected number of chance coincidences, usable as a null model when assigning an observed
@@ -129,6 +135,9 @@ python examples/shapes.py          # shapes of the supercells against the hyperb
 python examples/shapes_convergence.py  # convergence of the shape tails (about 25 min)
 python examples/angle_window.py    # matches in angle windows around alignment
 python examples/null_model.py      # graphene/Ir(111): cells admitted by chance
+python examples/meng_table.py      # Table 1 of Meng et al. 2012, reproduced and completed by one cell
+python examples/emm_quasinull.py   # matches with very small strain as quasinull subspaces (Eskin-Margulis-Mozes)
+python examples/reduce_pymatgen.py # reduce_matches on the raw output of pymatgen (needs pymatgen)
 ```
 
 Outputs are in `figures/` (CSV, logs, PDF/PNG).

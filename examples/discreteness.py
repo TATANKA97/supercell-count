@@ -3,7 +3,7 @@
   python examples/discreteness.py      # reads figures/*.csv, writes figures/discreteness.log
 
 Matches are counted with n1 <= floor(A/a1) cells in layer 1, so the count is a step function of A, while the
-formulas of Theorems 1 and 3 are continuous in A. To first order (Euler-Maclaurin) a sum over n <= N of a
+formulas of Corollary 4 and Theorem 8 are continuous in A. To first order (Euler-Maclaurin) a sum over n <= N of a
 density proportional to n^3 equals the continuous count at N + 1/2. The fair comparison therefore uses
 A_eff = (floor(A/a1) + 1/2) a1: the generic prediction scales by (A_eff/A)^4 and the isotropic one by
 (X_eff/X)^2 with X = A/a1. Without this, small cells carry a spurious deviation of up to about +-2 a1/A.
@@ -15,7 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src'))
 from supercell_count import MATERIALS  # noqa: E402
-from supercell_count.core import cell_area  # noqa: E402
+from supercell_count.core import cell_area, rotation_order  # noqa: E402
 
 FIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'figures')
 L2_OBL = (1.0712, math.hypot(0.3881, 0.9467), math.degrees(math.atan2(0.9467, 0.3881)))
@@ -70,6 +70,43 @@ if __name__ == '__main__':
         if r['isotropic_predicted']:
             s, _ = line('    isotropic', area, a1, int(r['isotropic_found']), float(r['isotropic_predicted']), power=2)
             out.append('  ' + s)
+    # Theorem 8 against the exact count of coprime Eisenstein pairs (figures/isotropic_tests.csv): N(z1) <= X is a
+    # whole number of cells, so the fair comparison is at X + 1/2 (isotropic count ~ X^2)
+    out.append('Theorem 8: exact Eisenstein counts against the formula at X_eff = X + 1/2')
+    for r in read('isotropic_tests.csv'):
+        X, fd, pr = float(r['X']), float(r['found']), float(r['predicted'])
+        out.append(f"  rho={r['rho']:7s} eps={r['eps']:6s} X={X:6.0f}  raw {fd / pr:6.4f}  corrected "
+                   f"{fd / (pr * ((X + 0.5) / X) ** 2):6.4f}")
+    # Lemma 7 on real pairs: isotropic matches of the enumeration (regime.csv) = 6 x coprime Eisenstein configurations
+    from theorem_tests import eisenstein_coprime_count
+    out.append('Lemma 7 on real pairs: isotropic matches of the enumeration against 6 x coprime Eisenstein configurations')
+    for r in read('regime.csv'):
+        if not r['isotropic_found']:
+            continue
+        n1, n2 = r['pair'].split('/')
+        a1, a2 = cell_area(*MATERIALS[n1]), cell_area(*MATERIALS[n2])
+        eps, area = float(r['eps']), float(r['area'])
+        if rotation_order(*MATERIALS[n1]) != 6 or rotation_order(*MATERIALS[n2]) != 6:
+            continue                                    # Lemma 7 is for two hexagonal layers
+        conf = round(eisenstein_coprime_count(math.sqrt(a2 / a1), eps, area / a1))
+        out.append(f"  {r['pair']} eps={eps} A={area:.0f}: enumeration {r['isotropic_found']}, "
+                   f"Eisenstein 6 x {conf} = {6 * conf}")
+    # rate of decay of the excess for Z2 / oblique: fit excess = C A^-delta on the points with lambda >= 1.5
+    import numpy as np
+    out.append('Fit of the corrected excess, Z2 / oblique, points with lambda >= 1.5: excess = C A^-delta')
+    conv = read('convergence.csv')
+    for eps in sorted({r['eps'] for r in conv}, reverse=True):
+        pts = []
+        for r in conv:
+            if r['eps'] == eps and float(r['lambda']) >= 1.5:
+                A = float(r['area'])
+                pts.append((A, int(r['found']) / (float(r['predicted']) * (eff(A, 1.0) / A) ** 4) - 1))
+        if len(pts) < 3:
+            continue
+        x, y = np.log([p[0] for p in pts]), np.log([p[1] for p in pts])
+        (b, c), cov = np.polyfit(x, y, 1, cov=True)
+        out.append(f"  eps={eps}: {len(pts)} points, delta = {-b:.2f} +- {math.sqrt(cov[0, 0]):.2f}  "
+                   + ', '.join(f'({p[0]:.0f}, {100 * p[1]:.1f}%)' for p in pts))
     text = '\n'.join(out)
     print(text)
     with open(os.path.join(FIG, 'discreteness.log'), 'w') as f:

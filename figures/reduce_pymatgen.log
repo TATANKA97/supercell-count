@@ -1,0 +1,4 @@
+pymatgen 2026.10.24
+graphene/hBN A=400 tol=0.01: raw 171, reflected 83, non-primitive 17, duplicates 7 -> 81 distinct primitive matches, all in our enumeration at eps=0.01167 (390 matches); 10 of them returned by pymatgen only as multiples
+MoS2/WSe2 A=500 tol=0.01: raw 98, reflected 40, non-primitive 49, duplicates 38 -> 20 distinct primitive matches, all in our enumeration at eps=0.00812 (78 matches); 11 of them returned by pymatgen only as multiples
+graphene/MoS2 A=300 tol=0.02: raw 480, reflected 241, non-primitive 57, duplicates 34 -> 205 distinct primitive matches, all in our enumeration at eps=0.02582 (882 matches); 23 of them returned by pymatgen only as multiples

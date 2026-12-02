@@ -1,9 +1,15 @@
 """Is the finite-size correction of Corollary 4 of order c/lambda with a stable c across generic pairs?
 
-  python examples/convergence_pairs.py      # writes figures/convergence_pairs.csv
+  python examples/convergence_pairs.py          # all pairs, writes figures/convergence_pairs.csv
+  python examples/convergence_pairs.py 1        # only pair 1, writes figures/convergence_pairs_1.csv
+  python examples/convergence_pairs.py merge    # writes figures/convergence_pairs_all.csv (read by discreteness.py)
 
 Three further pairs without special symmetry (cell areas of order 1), cube tolerance, eps = 0.05 and 0.02,
 lambda = 2, 3, 4, 5. For each point: excess = found/predicted - 1 and lambda * excess.
+
+The committed files come from three runs (pair 0 in convergence_pairs.csv, pair 1 in _1, pair 2 in _2), each
+stopped when the next point became too slow: 16 of the 24 points were computed (all of eps = 0.05; at eps = 0.02,
+lambda = 2-4 for pair 0 and lambda = 2 for pair 1). `merge` joins them; the article uses these 16 points.
 """
 import csv
 import math
@@ -22,7 +28,21 @@ PAIRS = {
     'hexagonal / oblique E': ((1.0, 1.0, 120.0), (1.09, 1.17, 84.0)),
 }
 
-if __name__ == '__main__':
+def merge():
+    rows = []
+    for part in ('_2', '', '_1'):           # hexagonal / E, A / B, C / D, as in figures/discreteness.log
+        with open(os.path.join(OUT, f'convergence_pairs{part}.csv')) as f:
+            rows += list(csv.DictReader(f))
+    with open(os.path.join(OUT, 'convergence_pairs_all.csv'), 'w', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    print(len(rows), 'points written to convergence_pairs_all.csv')
+
+
+if __name__ == '__main__' and sys.argv[1:] == ['merge']:
+    merge()
+elif __name__ == '__main__':
     rows = []
     only = sys.argv[1:]            # optional: indices of the pairs to run (0, 1, 2), output file per selection
     suffix = ('_' + '_'.join(only)) if only else ''

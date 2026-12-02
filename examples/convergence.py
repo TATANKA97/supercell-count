@@ -5,6 +5,9 @@
 Three tolerances, areas up to lambda ~ 7. For each eps the relative excess (found/predicted - 1) is fitted
 with C * A^(-delta) on the points with lambda >= 1.5. If the excess depended on lambda only, the three
 series would collapse when plotted against lambda; if it depended on A only, against A.
+
+The fits printed here use the raw ratios (prediction at A). The article fits the ratios with the prediction at
+the effective area (delta = 1.12 and 1.19): that fit is in examples/discreteness.py and figures/discreteness.log.
 """
 import csv
 import math
@@ -59,6 +62,6 @@ if __name__ == '__main__':
     for eps, _ in SERIES:
         r = fit([x for x in rows if x['eps'] == eps])
         if r:
-            print(f'eps = {eps}: excess ~ A^(-delta), delta = {r[0]:.2f} +- {r[1]:.2f} ({r[2]} points, lambda >= 1.5)')
+            print(f'eps = {eps}: raw excess (prediction at A) ~ A^(-delta), delta = {r[0]:.2f} +- {r[1]:.2f} ({r[2]} points, lambda >= 1.5)')
         k = [round((x['ratio'] - 1) * x['lambda'], 3) for x in rows if x['eps'] == eps and x['lambda'] >= 1.5]
         print(f'eps = {eps}: lambda * excess = {k}')

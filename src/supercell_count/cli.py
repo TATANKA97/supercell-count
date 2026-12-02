@@ -12,12 +12,13 @@ from .materials import MATERIALS
 
 def _regime_note(lam):
     if lam < 1:
-        return ("small cells: special families (isotropic, symmetric) dominate; the generic count can be off "
+        return ("small cells: special families (isotropic, symmetric) can dominate; the generic count can be off "
                 "by a factor 3 or more; trust the bound and the enumeration")
     if lam < 2:
         return "intermediate: deviations of the generic count between -51% and +28% on real pairs"
     return ("larger cells: generic count within -10%/+9% for lattices without special symmetry, "
-            "-20%/+19% for symmetric ones, in the tests of the article (empirical)")
+            "-20%/+19% for symmetric ones, in the tests of the article (empirical, eps >= 1%; at fixed "
+            "lambda the deviation grows as eps decreases)")
 
 
 def _perturbed(l, d):
@@ -120,7 +121,7 @@ def main(argv=None):
             for f2 in [i / 10 for i in range(-10, 11)]:
                 q = predict(_scaled_area(l1, f1 * d), _scaled_area(l2, f2 * d), s.eps, s.area, s.tolerance)
                 grid.append((q['min_cells_1'], q['min_cells_2']))
-        print(f"  Proposition 9 on a 21 x 21 grid of cell areas: layer 1 from {min(g[0] for g in grid)} to "
+        print(f"  Proposition 9 on a 21 x 21 grid of lattice constants (+-{d} A on each length): layer 1 from {min(g[0] for g in grid)} to "
               f"{max(g[0] for g in grid)} cells, layer 2 from {min(g[1] for g in grid)} to {max(g[1] for g in grid)}")
         print("  (for nearly equal layers the bound is decided by the constants, not by the materials)")
 

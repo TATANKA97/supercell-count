@@ -1,4 +1,4 @@
-"""Shapes of the supercells (Proposition `prop:shape` of the article): enumeration against the hyperbolic measure.
+"""Shapes of the supercells (Proposition 6 of the article): enumeration against the hyperbolic measure.
 
 For each pair, the generic (non-isotropic) matches are enumerated and, for the supercell of layer 1 with shortest
 period |p1| and area A1, the aspect s = A1/|p1|^2 is computed. The fraction with s > s0 is compared with

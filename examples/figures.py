@@ -2,7 +2,7 @@
 
   python examples/figures.py            # writes figures/*.pdf, figures/*.png and figures/*.csv
 
-Figure 1: found / predicted against the regime parameter lambda = eps A / sqrt(a1 a2), ten real pairs.
+Figure 1: found / predicted against the regime parameter lambda = eps A / sqrt(a1 a2), five pairs in eleven settings.
 Figure 2: smallest achievable strain against supercell area, graphene/hBN and MoS2/WSe2, generic and
           isotropic supercells separately, with the two heuristic laws eps ~ A^(-4/3) and eps ~ A^(-2).
 """
@@ -110,6 +110,9 @@ def figure_regime(rows):
         fig.savefig(os.path.join(OUT, f'fig_regime.{ext}'), dpi=200)
 
 
+K_CRYSTAL = {('graphene', 'hBN'): 18, ('MoS2', 'WSe2'): 9}   # symmetry factor k of the article (Section 2)
+
+
 def figure_min_strain(rows):
     import matplotlib.pyplot as plt
     pairs = [('graphene', 'hBN'), ('MoS2', 'WSe2')]
@@ -133,7 +136,11 @@ def figure_min_strain(rows):
                 ax.plot(x, y, mk, ms=4.5, color=color, mec='white', mew=0.8, label=f'{kind} (enumeration)')
         A = np.geomspace(min(float(r['area']) for r in sub), max(float(r['area']) for r in sub), 100)
         p = [predict(l1, l2, 0.01, a) for a in A]
-        ax.plot(A, [q['min_eps_order'] for q in p], color=BLUE, lw=1, ls='--', label=r'heuristic $\propto A^{-4/3}$')
+        # predict uses the symmetry of the lattices (k = 18 for two hexagonal ones); the article uses the symmetry
+        # of the crystals, k = 9 for two dichalcogenides (threefold), and min_eps_order scales as k^(1/3)
+        kfac = (K_CRYSTAL.get((n1, n2), p[0]['symmetry_factor']) / p[0]['symmetry_factor']) ** (1 / 3)
+        ax.plot(A, [kfac * q['min_eps_order'] for q in p], color=BLUE, lw=1, ls='--',
+                label=r'heuristic $\propto A^{-4/3}$')
         a1 = p[0]['a1']
         rho = l2[0] / l1[0]
         iso = [rho**2 / (math.pi**2 * 4 / (54 * ZETA_K2) * (a / a1) ** 2) for a in A]

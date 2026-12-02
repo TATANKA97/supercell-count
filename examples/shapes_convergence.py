@@ -1,4 +1,4 @@
-"""Convergence of the shape tails of Proposition `prop:shape` as A grows (about 25 minutes).
+"""Convergence of the shape tails of Proposition 6 as A grows (about 25 minutes).
 
   python examples/shapes_convergence.py
 

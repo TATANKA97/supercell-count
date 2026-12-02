@@ -1,4 +1,4 @@
-"""Matches in a window of twist angles around alignment (Corollary `cor:angles`, Theorem `thm:hex`).
+"""Matches in a window of twist angles around alignment (Corollary 5, Theorem 8).
 
   python examples/angle_window.py
 

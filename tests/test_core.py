@@ -291,6 +291,39 @@ def test_ratio_tail_schmidt():
         assert ratio_tail(a) == pytest.approx(m * 3 / math.pi, rel=1e-6)
 
 
+def test_shape_fraction_joint_law():
+    """Joint fraction {aspect <= S, ratio <= C}: reduces to the two marginals, and agrees with a direct
+    integration over the fundamental domain (where the product of the marginals is far off)."""
+    from supercell_count.core import aspect_tail, ratio_tail, shape_fraction
+    for s in (0.87, 0.95, 1.0, 1.5, 10.0):
+        assert shape_fraction(s) == pytest.approx(1 - aspect_tail(s), abs=1e-12)
+    for c in (1.0, 1.1, 2.0, 5.0):
+        assert shape_fraction(max_ratio=c) == pytest.approx(1 - ratio_tail(c), abs=1e-12)
+    x = (np.arange(200000) + 0.5) / 200000 / 2           # 0 < x < 1/2, by symmetry
+    for S, C in ((1.2, 1.1), (2.0, 1.5), (0.95, 1.05), (3.0, 3.5)):
+        lo = np.sqrt(1 - x * x)
+        hi = np.minimum(S, np.sqrt(C * C - x * x))
+        m = np.mean(np.where(hi > lo, 1 / lo - 1 / hi, 0.0)) / 2     # integral over 0 < x < 1/2
+        assert shape_fraction(S, C) == pytest.approx(6 / math.pi * m, rel=1e-5)
+        assert shape_fraction(S, C) <= min(1 - aspect_tail(S), 1 - ratio_tail(C)) + 1e-12
+    # aspect <= 3 implies ratio <= sqrt(9.25) < 3.5: the ratio bound is redundant, the product would not see it
+    assert shape_fraction(3.0, 3.5) == pytest.approx(1 - aspect_tail(3.0), abs=1e-12)
+    assert shape_fraction(3.0, 3.5) > 1.3 * (1 - aspect_tail(3.0)) * (1 - ratio_tail(3.5))
+
+
+def test_predict_shape_filters_are_not_multiplied():
+    """Shortest period >= L means aspect <= A1 / L^2: a max_aspect that this already implies changes nothing,
+    and every combination of the three filters is accepted."""
+    l1, l2 = MATERIALS['graphene'], MATERIALS['MoS2']
+    a = predict(l1, l2, 0.02, 400.0, min_length=10.0)['generic_shape']
+    assert predict(l1, l2, 0.02, 400.0, min_length=10.0, max_aspect=4.0)['generic_shape'] == pytest.approx(a)
+    b = predict(l1, l2, 0.02, 400.0, min_length=10.0, max_aspect=2.0, max_ratio=1.5)['generic_shape']
+    c = predict(l1, l2, 0.02, 400.0, max_aspect=2.0, max_ratio=1.5)['generic_shape']
+    assert 0 < b < min(a, c)
+    P = predict(MATERIALS['graphene'], MATERIALS['hBN'], 0.02, 400.0, max_ratio=0.9)
+    assert P['generic_shape'] == 0 and P['iso_shape'] == 0
+
+
 @pytest.mark.parametrize('l1, l2, eps, area', [
     (MATERIALS['graphene'], MATERIALS['hBN'], 0.01, 300.0),
     ((1.0, 1.13, 77.0), (1.04, 1.21, 103.5), 0.05, 25.0),

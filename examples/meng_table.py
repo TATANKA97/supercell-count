@@ -1,5 +1,5 @@
 """Reproduce Table 1 of Meng et al. (J. Phys.: Condens. Matter 24, 314214, 2012): graphene/Ir(111) hexagonal
-on hexagonal cells, from coprime pairs (z1, z2) of Eisenstein integers (Lemma `lem:param`). Criterion of the
+on hexagonal cells, from coprime pairs (z1, z2) of Eisenstein integers (Lemma 7). Criterion of the
 table: side L_G = 2.4612 sqrt(N1) < 25 A, |L_Ir - L_G| < 0.2 A, angle of graphene to Ir(111) in [0, 30] deg."""
 import cmath, math
 w = cmath.exp(2j * math.pi / 3)
@@ -40,7 +40,7 @@ for tol in (0.2, 0.221):
     rows[tol] = found
     print(f'|L_Ir - L_G| <= {tol}: {len(found)} configurations with angle in [0, 30]')
 for k in sorted(rows[0.221], key=lambda k: rows[0.221][k][0]):
-    print(k, rows[0.221][k])
+    print(k, rows[0.221][k], f'L_Ir - L_G = {li * math.sqrt(k[1]) - lg * math.sqrt(k[0]):+.4f} A')
 
 # Meng Table 1, rows as printed: (N_G, N_Ir): angles of graphene to Ir(111)
 MENG = {(4, 3): [30], (9, 7): [19.11], (16, 13): [13.90], (19, 16): [23.41], (25, 21): [10.89], (31, 25): [8.95],

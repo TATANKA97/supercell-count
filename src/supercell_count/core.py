@@ -132,14 +132,38 @@ def effective_area(l1, area):
     return (math.floor(area / a1 + 1e-9) + 0.5) * a1
 
 
-def _generic_with_min_length(area, L, n_points=4000):
-    """Fraction of the generic count (area^4 law) whose layer-1 supercell has shortest period >= L, if the
-    shapes follow the hyperbolic measure (Proposition `prop:shape` of the article): the integral over the
-    area A1 <= area of the density 4 A1^3 / area^4 times 1 - aspect_tail(A1 / L^2)."""
-    if L <= 0:
-        return 1.0
+def shape_fraction(max_aspect=math.inf, max_ratio=math.inf):
+    """Fraction of the shapes with aspect <= max_aspect AND lambda2/lambda1 <= max_ratio, under the hyperbolic
+    measure of the modular surface (Proposition 6 of the article), in closed form. A reduced shape is
+    tau = x + iy in the standard fundamental domain (|x| <= 1/2, |tau| >= 1); its aspect is y and its ratio |tau|,
+    so the fraction is (6/pi) times the integral over 0 <= x <= 1/2 of 1/sqrt(1 - x^2) - 1/min(S, sqrt(C^2 - x^2))
+    where positive. The two conditions are not independent: the product of the two marginals is wrong."""
+    S, C = float(max_aspect), float(max_ratio)
+    if math.isnan(S) or math.isnan(C):
+        raise ValueError('max_aspect and max_ratio must be numbers')
+    if S <= math.sqrt(3) / 2 or C < 1:
+        return 0.0
+    a = math.sqrt(1 - S * S) if S < 1 else 0.0               # below a, y = sqrt(1 - x^2) already exceeds S
+    xs = math.sqrt(C * C - S * S) if C > S else 0.0            # below xs the bound is y <= S, above it |tau| <= C
+    xs = min(xs, 0.5)
+    total = 0.0
+    if xs > a:                                                 # part where the aspect bound is active
+        total += math.asin(xs) - math.asin(a) - (0.0 if math.isinf(S) else (xs - a) / S)
+    lo = max(a, xs)
+    if lo < 0.5:                                               # part where the ratio bound is active
+        total += math.asin(0.5) - math.asin(lo) - (0.0 if math.isinf(C) else math.asin(0.5 / C) - math.asin(lo / C))
+    return 6 / math.pi * total
+
+
+def _generic_with_min_length(area, L, max_aspect=math.inf, max_ratio=math.inf, n_points=4000):
+    """Fraction of the generic count (area^4 law) whose layer-1 supercell has shortest period >= L (and,
+    optionally, aspect <= max_aspect and period ratio <= max_ratio), if the shapes follow the hyperbolic measure
+    (Proposition 6 of the article): the integral over the area A1 <= area of the density 4 A1^3 / area^4 times
+    shape_fraction(min(max_aspect, A1 / L^2), max_ratio), since shortest period >= L means aspect <= A1 / L^2."""
     x = (np.arange(n_points) + 0.5) / n_points          # midpoint rule on A1 = x * area
-    w = np.array([1 - aspect_tail(xi * area / L**2) for xi in x])
+    if L <= 0:
+        return shape_fraction(max_aspect, max_ratio)
+    w = np.array([shape_fraction(min(max_aspect, xi * area / L**2), max_ratio) for xi in x])
     return float(np.mean(4 * x**3 * w))
 
 
@@ -149,7 +173,7 @@ def predict(l1, l2, eps, area, kind='spectral', discrete=False, min_length=None,
     With discrete=True the formulas are evaluated at `effective_area(l1, area)`, the fair comparison with an
     enumeration (which counts whole cells); the regime parameter always uses `area`.
 
-    Shape restrictions (optional; asymptotic, from the equidistribution of shapes, Proposition `prop:shape`):
+    Shape restrictions (optional; asymptotic, from the equidistribution of shapes, Proposition 6):
       max_aspect        keep the supercells of layer 1 with aspect area/|shortest period|^2 <= max_aspect
       min_length        keep the supercells of layer 1 whose shortest period is >= min_length (angstrom)
       max_ratio         keep the supercells of layer 1 whose two shortest periods have ratio <= max_ratio
@@ -198,18 +222,13 @@ def predict(l1, l2, eps, area, kind='spectral', discrete=False, min_length=None,
         out['iso_distinct'] = math.pi**2 * 4 * eps / (54 * ZETA_K2) * X**2 / rho2
         out['iso_all'] = 6 * out['iso_distinct']
     if min_length is not None or max_aspect is not None or max_ratio is not None:
-        f = 1.0
-        if max_aspect is not None:
-            f *= 1 - aspect_tail(max_aspect)
-        if max_ratio is not None:
-            if max_aspect is not None:
-                raise ValueError('give max_aspect or max_ratio, not both (their joint law is not implemented)')
-            f *= 1 - ratio_tail(max_ratio)
-        if min_length is not None:
-            f *= _generic_with_min_length(area, min_length)
+        # the three filters bound the same shape (shortest period >= L is aspect <= A1 / L^2): joint law, not a product
+        S = math.inf if max_aspect is None else max_aspect
+        C = math.inf if max_ratio is None else max_ratio
+        f = _generic_with_min_length(area, 0.0 if min_length is None else min_length, S, C)
         out['generic_shape'] = N * f
         if 'iso_all' in out:
-            ok = max_aspect is None or max_aspect >= math.sqrt(3) / 2
+            ok = (max_aspect is None or max_aspect >= math.sqrt(3) / 2) and (max_ratio is None or max_ratio >= 1)
             # an isotropic supercell of A1 = n a1 is hexagonal, shortest period sqrt(2 A1 / sqrt 3)
             A_min = 0.0 if min_length is None else math.sqrt(3) / 2 * min_length**2
             out['iso_shape'] = out['iso_all'] * max(0.0, 1 - (A_min / area) ** 2) if ok else 0.0

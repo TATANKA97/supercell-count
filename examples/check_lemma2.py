@@ -18,7 +18,10 @@ The checks below:
       density m = (1 + rho)/2 and, for every bounded F,
           E_q[F / m] = E_nu[F]        and        E_q[F rho / m] = E_{g_* nu}[F],
       where the weights 1/m and rho/m lie in [0, 2]. A wrong rho breaks these identities. We use F = 1,
-      indicators of {rho > c} (the region where the old test failed) and entries of the projection onto V.
+      indicators of {rho > c} (the region where the old test failed) and entries of the projection onto V:
+      9 test functions, each in the two identities, so 18 standardised deviations per matrix, 108 in all;
+  (3) control: the same 18 checks on the same samples with the exponent -2 of the density replaced by -1 or -3
+      (not renormalised; the identities must fail), to show that the test can see a wrong density.
 """
 import numpy as np
 
@@ -48,9 +51,30 @@ def proj(X):
     return np.einsum('nik,njk->nij', X, X)
 
 
-def rho(X, S):
+def rho(X, S, p=2):
     D = np.linalg.det(np.einsum('nji,jk,nkl->nil', X, np.linalg.inv(S), X))
-    return 1.0 / (abs(np.linalg.det(S)) * D ** 2)
+    return 1.0 / (abs(np.linalg.det(S)) * D ** p)
+
+
+def checks(rq, ru, rg, Pq, Pu, Pg):
+    """The 18 checks of (2): (name, sample on q, sample to compare with, or None for the constant 1)."""
+    m = (1 + rq) / 2
+    lines = [('E_q[1/m] = 1', 1 / m, None), ('E_q[rho/m] = 1', rq / m, None)]
+    for c in (1, 10, 100, 1000):
+        lines.append((f'rho>{c:<4d}: E_q[F/m] = P_nu', (rq > c) / m, (ru > c).astype(float)))
+        lines.append((f'rho>{c:<4d}: E_q[F rho/m] = P_g', (rq > c) * rq / m, (rg > c).astype(float)))
+    for name, (i, j) in (('P11', (0, 0)), ('P14', (0, 3)), ('P23', (1, 2)), ('P44', (3, 3))):
+        lines.append((f'{name}: E_q[F/m] = E_nu[F]', Pq[:, i, j] / m, Pu[:, i, j]))
+        lines.append((f'{name}: E_q[F rho/m] = E_g[F]', Pq[:, i, j] * rq / m, Pg[:, i, j]))
+    out = []
+    for name, a, b in lines:
+        if b is None:
+            sd = a.std() / np.sqrt(a.size)
+            z = (a.mean() - 1) / sd if sd > 0 else 0.0
+            out.append((name, a.mean(), 1.0, z))
+        else:
+            out.append((name, a.mean(), b.mean(), zscore(a, b)))
+    return out
 
 
 def zscore(a, b):
@@ -59,7 +83,7 @@ def zscore(a, b):
 
 
 def run(n=400_000):
-    worst = 0.0
+    worst, n_checks, n_trivial, worst_wrong, least_wrong = 0.0, 0, 0, {}, float('inf')
     for k, g in enumerate(matrices()):
         S = g @ g.T
         s = np.linalg.svd(g, compute_uv=False)
@@ -78,26 +102,24 @@ def run(n=400_000):
         Xq = np.concatenate([plane_basis(rng.normal(size=(half, 4, 2))),
                              plane_basis(np.einsum('ij,njk->nik', g, rng.normal(size=(n - half, 4, 2))))])
         rq, ru, rg = rho(Xq, S), rho(Xu, S), rho(Xg, S)
-        m = (1 + rq) / 2
         Pq, Pu, Pg = proj(Xq), proj(Xu), proj(Xg)
         print(f'g #{k}: singular values {np.round(s, 3)}; weights of the old test up to {bound:.3g}')
         print(f'   (1) J^-2 = det(X^T S^-1 X): max relative error {err1:.1e}')
-        lines = [('E_q[1/m] = 1', 1 / m, np.ones(1)), ('E_q[rho/m] = 1', rq / m, np.ones(1))]
-        for c in (1, 10, 100, 1000):
-            lines.append((f'rho>{c:<4d}: E_q[F/m] = P_nu', (rq > c) / m, (ru > c).astype(float)))
-            lines.append((f'rho>{c:<4d}: E_q[F rho/m] = P_g', (rq > c) * rq / m, (rg > c).astype(float)))
-        for name, (i, j) in (('P11', (0, 0)), ('P14', (0, 3)), ('P23', (1, 2)), ('P44', (3, 3))):
-            lines.append((f'{name}: E_q[F/m] = E_nu[F]', Pq[:, i, j] / m, Pu[:, i, j]))
-            lines.append((f'{name}: E_q[F rho/m] = E_g[F]', Pq[:, i, j] * rq / m, Pg[:, i, j]))
-        for name, a, b in lines:
-            if b.size == 1:
-                z = (a.mean() - 1) / (a.std() / np.sqrt(a.size))
-                print(f'   (2) {name:30s} {a.mean():.4f} (expected 1)              z = {z:+.2f}')
-            else:
-                z = zscore(a, b)
-                print(f'   (2) {name:30s} {a.mean():.4f} vs {b.mean():.4f}   z = {z:+.2f}')
-            worst = max(worst, abs(z))
-    print(f'largest |z| over all checks: {worst:.2f}')
+        for name, ma, mb, z in checks(rq, ru, rg, Pq, Pu, Pg):
+            print(f'   (2) {name:30s} {ma:.4f} vs {mb:.4f}   z = {z:+.2f}')
+            worst, n_checks = max(worst, abs(z)), n_checks + 1
+            n_trivial += ma == 0 and mb == 0          # an indicator {rho > c} that no sample reaches
+        # (3) control with a wrong exponent (the samples are the same; only the density used in the weights changes)
+        for p in (1, 3):
+            zw = max(abs(z) for *_, z in checks(rho(Xq, S, p), rho(Xu, S, p), rho(Xg, S, p), Pq, Pu, Pg))
+            worst_wrong[p] = max(worst_wrong.get(p, 0.0), zw)
+            least_wrong = min(least_wrong, zw)
+            print(f'   (3) exponent -{p} instead of -2: largest |z| = {zw:.1f}')
+    print(f'largest |z| over all {n_checks} checks (6 matrices x 18): {worst:.2f}; {n_trivial} of them are 0 vs 0 '
+          f'(indicators that no sample reaches)')
+    print('control, largest |z| with a wrong exponent: ' +
+          ', '.join(f'-{p}: {z:.1f}' for p, z in worst_wrong.items()) +
+          f'; smallest over matrices and wrong exponents: {least_wrong:.1f}')
 
 
 if __name__ == '__main__':
