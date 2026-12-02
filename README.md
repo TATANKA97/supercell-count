@@ -15,7 +15,8 @@ asymptotic formulas be trusted at the cell sizes you can afford? This package gi
   independent brute force, an exact count in the Eisenstein integers and pymatgen.
 
 Reference: F. Cappiello, *How many near-commensurate supercells do two-dimensional bilayers have?*, preprint
-(2026), doi:[10.5281/zenodo.24686502](https://doi.org/10.5281/zenodo.24686502).
+(2026), doi:[10.5281/zenodo.24686501](https://doi.org/10.5281/zenodo.24686501) (all versions; version 2:
+[10.5281/zenodo.24759946](https://doi.org/10.5281/zenodo.24759946)).
 Please cite the article if you use the package (see `CITATION.cff`).
 
 ## Install
