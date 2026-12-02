@@ -1,0 +1,17 @@
+(1) graphs of isometries: max min(|pi1|, |pi2|) / |vL| = 1.89e-14 (expected ~1e-16)
+(2) |pi1|^2 + |pi2|^2 = |vL|^2: largest relative error 5.40e-16
+(3) generic oblique: 530 matches (eps = 0.02, A <= 60.0)
+    |pi_small| / (eps_max A): min 2.000  max 2.828
+    |pi_big| / A:             min 3.943  max 4.062
+    |vL| / A:                 min 3.943  max 4.062
+    product / (eps_max A^2):  min 7.930  max 11.313
+(3) A/B hexagonal: 198 matches (eps = 0.01, A <= 80.0)
+    |pi_small| / (eps_max A): min 2.316  max 2.832
+    |pi_big| / A:             min 3.960  max 4.010
+    |vL| / A:                 min 3.961  max 4.010
+    product / (eps_max A^2):  min 9.243  max 11.357
+(3) graphene/MoS2: 12576 matches (eps = 0.01, A <= 1200.0)
+    |pi_small| / (eps_max A): min 2.000  max 2.842
+    |pi_big| / A:             min 3.962  max 4.040
+    |vL| / A:                 min 3.962  max 4.040
+    product / (eps_max A^2):  min 7.967  max 11.482

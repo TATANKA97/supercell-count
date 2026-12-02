@@ -98,7 +98,7 @@ def figure_regime(rows):
     ax.plot(lam, gen, 'o', ms=6, color=BLUE, mec='white', mew=1, label='generic / Corollary 4')
     iso = [(float(r['lambda']), int(r['isotropic_found']) / (float(r['isotropic_predicted']) * fac(r, 2)))
            for r in rows if r['isotropic_predicted'] not in ('', None)]
-    ax.plot(*zip(*iso), 's', ms=6, color=ORANGE, mec='white', mew=1, label='isotropic / Theorem 7')
+    ax.plot(*zip(*iso), 's', ms=6, color=ORANGE, mec='white', mew=1, label='isotropic / Theorem 8')
     ax.set_xlabel(r'regime parameter $\lambda=\varepsilon A/\sqrt{a_1a_2}$', fontsize=9, color=INK)
     ax.set_ylabel('found / predicted', fontsize=9, color=INK)
     ax.set_xlim(0, 2.6)

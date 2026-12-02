@@ -2,9 +2,8 @@
 
   python examples/check_transfer.py
 
-(a) Lemma 2: for g in GL(4, R) and V0 uniform on Gr(2, 4), E[|det g|^2 / J(g, V0)^4] = 1, where J(g, V0) is
-    the factor by which g multiplies areas on V0; this is the density of g_* mu with respect to mu.
-    Six matrices: Gamma = Z^2 (+) 1.07 * hexagonal, four random Gaussian matrices, one strongly anisotropic.
+(a) Lemma 2 is checked in check_lemma2.py with bounded-weight estimators. The naive estimate of
+    E[|det g|^2 / J^4] = 1 used in version 1 had unbounded-in-practice weights for anisotropic g and was removed.
 (b) Normalisation in the graph chart: int det(I + T^T T)^(-2) dT = 2 pi^2 (proved in Appendix A).
 (c) Volume of the spectral ball {E symmetric: |principal strains| <= eps} in (E11, E12, E22): 4 pi eps^3 / 3.
 """
@@ -12,26 +11,6 @@ import numpy as np
 from scipy import integrate
 
 rng = np.random.default_rng(12345)
-
-
-def test_a(n_g=6, n_v=400_000):
-    out = []
-    for k in range(n_g):
-        if k == 0:
-            B1 = np.eye(2)
-            B2 = 1.07 * np.array([[1.0, 0.5], [0.0, np.sqrt(3) / 2]])
-            g = np.block([[B1, np.zeros((2, 2))], [np.zeros((2, 2)), B2]])
-        else:
-            g = rng.normal(size=(4, 4))
-            if k == n_g - 1:
-                g = g @ np.diag([1, 1, 1, 30.0])
-        X = rng.normal(size=(n_v, 4, 2))
-        Q, _ = np.linalg.qr(X)                       # orthonormal basis of a uniformly random plane
-        M = np.einsum("ij,njk->nik", g, Q)
-        Jv = np.sqrt(np.linalg.det(np.einsum("nji,njk->nik", M, M)))
-        w = abs(np.linalg.det(g)) ** 2 / Jv ** 4
-        out.append((k, w.mean(), w.std() / np.sqrt(n_v)))
-    return out
 
 
 def test_b():
@@ -51,18 +30,18 @@ def test_b():
     return 4 * np.pi ** 2 * I, 2 * np.pi ** 2
 
 
-def test_c(eps=1.0, n=4_000_000):
+def test_c(eps=1.0, n=10_000_000):
     E = rng.uniform(-eps, eps, size=(n, 3))
     m = (E[:, 0] + E[:, 2]) / 2
     r = np.sqrt(((E[:, 0] - E[:, 2]) / 2) ** 2 + E[:, 1] ** 2)
     inside = (np.abs(m) + r) <= eps
-    return 8 * eps ** 3 * inside.mean(), 4 * np.pi * eps ** 3 / 3
+    p = inside.mean()
+    return 8 * eps ** 3 * p, 8 * eps ** 3 * np.sqrt(p * (1 - p) / n), 4 * np.pi * eps ** 3 / 3
 
 
 if __name__ == "__main__":
-    for k, m, s in test_a():
-        print(f"(a) g #{k}: mean = {m:.4f} +- {s:.4f}  (expected 1)")
+    print("(a) Lemma 2: see check_lemma2.py")
     b, b0 = test_b()
     print(f"(b) integral = {b:.6f}, 2 pi^2 = {b0:.6f}")
-    c, c0 = test_c()
-    print(f"(c) spectral ball volume (eps = 1) = {c:.4f}, 4 pi / 3 = {c0:.4f}")
+    c, cs, c0 = test_c()
+    print(f"(c) spectral ball volume (eps = 1) = {c:.4f} +- {cs:.4f}, 4 pi / 3 = {c0:.4f}")

@@ -11,19 +11,17 @@ For two hexagonal layers r = ρ², with ρ the ratio of the lattice constants.
 Covered:
 * the lower bound on the size of matches, both closed forms (r > (1+ε)² and r < (1−ε)²), for any pair of lattices and any strain whose
   determinant lies in the window; the bound on the determinant from the principal strains;
-* the width of the isotropic window, (1+ε)² − (1−ε)² = 4ε;
 * graphene/hBN at ε = 0.1% for five choices of constants: integer bound on the hBN cells (27, 27, 26, 26, 29)
   and hence on the graphene cells (28, 28, 27, 27, 30), for any strain and angle;
-* the strain of the 28/27 cell for the five choices, the aligned 56/55 cell with the experimental
-  constants, and the conversion between strain conventions;
-* identities and assembly of the constants of the general and isotropic counts (ζ(3) and ζ_K(2) are kept as variables:
-  their numerical values are not certified);
+* the strain of the 28/27 cell for the five choices and the aligned 56/55 cell with the experimental
+  constants;
 * the lower bound for MoS₂/WS₂ at ε = 0.05% (at least 180 MoS₂ cells, `bound_MoS2_WS2`) and, with the exact
   criterion at ε = 0.1%, for graphene/MoS₂ (17 MoS₂ cells, `exact_graphene_MoS2`), graphene/WSe₂ (9 WSe₂ cells,
   `exact_graphene_WSe2`) and h-BN/MoS₂ (22 MoS₂ cells, `exact_hBN_MoS2`);
-* the exponent δ₁,₀ = 1/47 of the conditional error term (`delta_Di`);
-* the primitive of the integrand of the normalisation Z (`primitive_Z`; its limits are not certified).
-Not covered: the lattice constants themselves (experimental data), the existence of the cells (enumeration).
+Not covered: the lattice constants themselves (experimental data), the existence of the cells (enumeration),
+and every theorem of the paper (asymptotic counts, shapes, transfer). Version 1 also certified elementary
+identities (constants, Jacobian, the primitive in the computation of Z, an exponent of a removed section);
+they were algebra checked by hand and numerically, and have been removed.
 -/
 
 namespace PaperBounds
@@ -79,15 +77,6 @@ theorem window_two (n1 n2 : ℕ) (r2 D ε : ℝ) (hlow : (1 - ε) ^ 2 ≤ D) (hu
       _ = D * n1 := hn.symm
       _ ≤ (1 + ε) ^ 2 * n1 := by apply mul_le_mul_of_nonneg_right hup; positivity
   nlinarith
-
-/-- Width of the isotropic window: exactly 4ε in the convention of T. -/
-theorem width (ε : ℝ) : (1 + ε) ^ 2 - (1 - ε) ^ 2 = 4 * ε := by ring
-
-/-- Split convention (Koda et al.): 1 + ε = (1 + ε')/(1 − ε'), hence ε = 2ε'/(1 − ε'). -/
-theorem conversion (e : ℝ) (he : e ≠ 1) : (1 + e) / (1 - e) - 1 = 2 * e / (1 - e) := by
-  have h : (1 - e) ≠ 0 := sub_ne_zero.mpr (Ne.symm he)
-  field_simp
-  ring
 
 /-- From the real bound to the integer bound, ε = 0.1%: n₂ ≥ k and n₁ ≥ k + 1. -/
 theorem integer_bound (n1 n2 k : ℕ) (r2 D : ℝ) (hlow : (1 - 1 / 1000) ^ 2 ≤ D)
@@ -149,36 +138,6 @@ theorem cell_trucano : (1 - (1800 : ℚ) / 10 ^ 6) ^ 2 < 27 / 28 * (25047 / 2464
 −0.0702% and −0.0701%. -/
 theorem aligned_experimental : 1 - (702 : ℚ) / 10 ^ 6 < 55 / 56 * (25047 / 24617) ∧
     55 / 56 * (25047 / 24617) < 1 - (701 : ℚ) / 10 ^ 6 := by norm_num
-
-/-- Isotropic count, assembly of the constant: volume (2π²ε X²/ρ²), covolume of Z[ω]² ((√3/2)² = 3/4),
-action of the units (36): (4/3) · 2π² ε / 36 = 2π² ε / 27. -/
-theorem hexagonal_constant (ε : ℝ) :
-    (4 / 3) * (2 * Real.pi ^ 2 * ε) / 36 = 2 * Real.pi ^ 2 * ε / 27 := by
-  ring
-
-/-- Isotropic count, volume: ∫₀^√X π r² (4ε/ρ²) 2π r dr with s = √X, i.e. 8π² ε/ρ² · s⁴/4 = 2π² ε X²/ρ². -/
-theorem hexagonal_volume (ε c s : ℝ) :
-    ∫ r in (0:ℝ)..s, 8 * Real.pi ^ 2 * c * ε * r ^ 3 = 2 * Real.pi ^ 2 * c * ε * s ^ 4 := by
-  rw [intervalIntegral.integral_const_mul, integral_pow]
-  ring
-
-/-- Normalisation Z = 2π²: algebraic identities used in the analytic computation (Appendix A). -/
-theorem identity_Z (s : ℝ) : (1 - s ^ 2) ^ 2 + 4 * s ^ 2 = (1 + s ^ 2) ^ 2 := by ring
-
-theorem integrand_Z (s : ℝ) (hs : s ≠ 0) :
-    1 / (s * (1 + s ^ 2)) - (1 - s ^ 2) / (s * (1 + s ^ 2) ^ 2) = 2 * s / (1 + s ^ 2) ^ 2 := by
-  have h1 : (1 + s ^ 2) ≠ 0 := by positivity
-  field_simp
-  ring
-
-/-- Ratio of the two families for hexagonal layers:
-N_gen/N_iso = (20/ζ(3)) λ⁴/ε ÷ (6 · 2π²/(27 ζ_K(2))) λ²/ε. -/
-theorem family_ratio (ζ3 ζK lam ε : ℝ) (h3 : ζ3 ≠ 0) (hK : ζK ≠ 0) (hl : lam ≠ 0) (he : ε ≠ 0) :
-    (20 / ζ3 * lam ^ 4 / ε) / (6 * (2 * Real.pi ^ 2 / (27 * ζK)) * lam ^ 2 / ε)
-      = 45 * ζK / (Real.pi ^ 2 * ζ3) * lam ^ 2 := by
-  have hπ : Real.pi ≠ 0 := Real.pi_ne_zero
-  field_simp
-  ring
 
 /-- Lower bound, closed form, for MoS₂/WS₂ at ε = 0.05% with the constants 3.1604 / 3.1532 Å
 (layer 1 = MoS₂, r = (3.1532/3.1604)² < (1−ε)²): every match has at least 180 MoS₂ cells. -/
@@ -248,41 +207,12 @@ theorem exact_hBN_MoS2 (n1 n2 : ℕ) (D : ℝ) (hl : (1 - 1 / 1000) ^ 2 ≤ D)
     nlinarith [mul_le_mul hl a (by norm_num) hD]
   interval_cases n2 <;> interval_cases n1 <;> norm_num at hn <;> linarith
 
-/-- Conditional error term: the exponent δ₁,₀ of Di's Theorem 1.1(i), formula (36), for n = 4, d = e = 2 over ℚ:
-κ = 1, γ = 0, b_γ = min(κd, κe/(e−1)) − γκn = 2, q₄ = 2⌈3/2⌉ = 4, ρ = κ(n²−1) = 15, β = max(d−1, e−1) = 1,
-α = 1, so δ = κ n b_γ / (2 q₄ (b_γ + ρβ + ρ max(b_γ/α, γ))) = 1/47. -/
-theorem delta_Di :
-    let κ : ℚ := 1; let n : ℚ := 4; let d : ℚ := 2; let e : ℚ := 2; let γ : ℚ := 0; let α : ℚ := 1
-    let b := min (κ * d) (κ * e / (e - 1)) - γ * κ * n
-    let q : ℚ := 4; let ρ := κ * (n ^ 2 - 1); let β := max (d - 1) (e - 1)
-    κ * n * b / (2 * q * (b + ρ * β + ρ * max (b / α) γ)) = 1 / 47 := by
-  norm_num
-
-/-- Appendix A: F(s) = −arctan(s)/s − 1/(1+s²) is a primitive of the integrand of I on (0, ∞). The
-limits F(0⁺) = −2 and F(∞) = 0 are not certified here. -/
-theorem primitive_Z (s : ℝ) (hs : 0 < s) :
-    HasDerivAt (fun t => -(Real.arctan t / t) - (1 + t ^ 2)⁻¹)
-      (Real.arctan s / s ^ 2 - (1 - s ^ 2) / (s * (1 + s ^ 2) ^ 2)) s := by
-  have hs0 : s ≠ 0 := hs.ne'
-  have hq0 : (1 + s ^ 2) ≠ 0 := by positivity
-  have h1 : HasDerivAt Real.arctan (1 / (1 + s ^ 2)) s := Real.hasDerivAt_arctan s
-  have hq : HasDerivAt (fun t => Real.arctan t / t)
-      ((1 / (1 + s ^ 2) * s - Real.arctan s * 1) / s ^ 2) s := h1.div (hasDerivAt_id s) hs0
-  have h3 : HasDerivAt (fun t => 1 + t ^ 2) (2 * s) s := by
-    simpa using (hasDerivAt_pow 2 s).const_add 1
-  have hinv : HasDerivAt (fun t => (1 + t ^ 2)⁻¹) (-(2 * s) / (1 + s ^ 2) ^ 2) s := h3.inv hq0
-  convert hq.neg.sub hinv using 1
-  field_simp
-  ring
-
 end PaperBounds
 
 #print axioms PaperBounds.bound_MoS2_WS2
 #print axioms PaperBounds.exact_graphene_MoS2
 #print axioms PaperBounds.exact_graphene_WSe2
 #print axioms PaperBounds.exact_hBN_MoS2
-#print axioms PaperBounds.delta_Di
-#print axioms PaperBounds.primitive_Z
 #print axioms PaperBounds.window
 #print axioms PaperBounds.window_two
 #print axioms PaperBounds.det_window
@@ -291,7 +221,10 @@ end PaperBounds
 #print axioms PaperBounds.bound_trucano
 #print axioms PaperBounds.cell_trucano
 #print axioms PaperBounds.aligned_experimental
-#print axioms PaperBounds.hexagonal_constant
-#print axioms PaperBounds.hexagonal_volume
-#print axioms PaperBounds.integrand_Z
-#print axioms PaperBounds.family_ratio
+#print axioms PaperBounds.bound_table
+#print axioms PaperBounds.bound_koda
+#print axioms PaperBounds.bound_baskin
+#print axioms PaperBounds.cell_table
+#print axioms PaperBounds.cell_experimental
+#print axioms PaperBounds.cell_koda
+#print axioms PaperBounds.cell_baskin

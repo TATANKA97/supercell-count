@@ -1,0 +1,42 @@
+Z2/oblique: 28584 generic matches, eps=0.05, A=60.0, lambda=2.98 (57 s)
+  aspect > 1.0: found 0.941, predicted 0.955, ratio 0.99
+  aspect > 1.5: found 0.661, predicted 0.637, ratio 1.04
+  aspect > 2.0: found 0.522, predicted 0.477, ratio 1.09
+  aspect > 3.0: found 0.376, predicted 0.318, ratio 1.18
+  aspect > 5.0: found 0.246, predicted 0.191, ratio 1.29
+  lambda2/lambda1 >= 1.2: found 0.830, predicted 0.821, ratio 1.01
+  lambda2/lambda1 >= 1.5: found 0.675, predicted 0.649, ratio 1.04
+  lambda2/lambda1 >= 2.0: found 0.535, predicted 0.483, ratio 1.11
+  lambda2/lambda1 >= 3.0: found 0.387, predicted 0.320, ratio 1.21
+  lambda2/lambda1 >= 5.0: found 0.252, predicted 0.191, ratio 1.32
+  shortest period >= 1.0: found 1.000, predicted 0.979, ratio 1.02
+  shortest period >= 2.0: found 0.902, predicted 0.915, ratio 0.99
+  shortest period >= 3.0: found 0.789, predicted 0.809, ratio 0.97
+A/B: 13490 generic matches, eps=0.05, A=60.0, lambda=2.58 (45 s)
+  aspect > 1.0: found 0.956, predicted 0.955, ratio 1.00
+  aspect > 1.5: found 0.632, predicted 0.637, ratio 0.99
+  aspect > 2.0: found 0.447, predicted 0.477, ratio 0.94
+  aspect > 3.0: found 0.272, predicted 0.318, ratio 0.85
+  aspect > 5.0: found 0.149, predicted 0.191, ratio 0.78
+  lambda2/lambda1 >= 1.2: found 0.820, predicted 0.821, ratio 1.00
+  lambda2/lambda1 >= 1.5: found 0.647, predicted 0.649, ratio 1.00
+  lambda2/lambda1 >= 2.0: found 0.456, predicted 0.483, ratio 0.94
+  lambda2/lambda1 >= 3.0: found 0.272, predicted 0.320, ratio 0.85
+  lambda2/lambda1 >= 5.0: found 0.149, predicted 0.191, ratio 0.78
+  shortest period >= 1.0: found 1.000, predicted 0.979, ratio 1.02
+  shortest period >= 2.0: found 0.947, predicted 0.915, ratio 1.03
+  shortest period >= 3.0: found 0.847, predicted 0.809, ratio 1.05
+graphene/MoS2: 13428 generic matches, eps=0.04, A=400.0, lambda=2.37 (57 s)
+  aspect > 1.0: found 0.957, predicted 0.955, ratio 1.00
+  aspect > 1.5: found 0.633, predicted 0.637, ratio 0.99
+  aspect > 2.0: found 0.488, predicted 0.477, ratio 1.02
+  aspect > 3.0: found 0.287, predicted 0.318, ratio 0.90
+  aspect > 5.0: found 0.145, predicted 0.191, ratio 0.76
+  lambda2/lambda1 >= 1.2: found 0.832, predicted 0.821, ratio 1.01
+  lambda2/lambda1 >= 1.5: found 0.643, predicted 0.649, ratio 0.99
+  lambda2/lambda1 >= 2.0: found 0.497, predicted 0.483, ratio 1.03
+  lambda2/lambda1 >= 3.0: found 0.290, predicted 0.320, ratio 0.91
+  lambda2/lambda1 >= 5.0: found 0.145, predicted 0.191, ratio 0.76
+  shortest period >= 5.0: found 1.000, predicted 0.920, ratio 1.09
+  shortest period >= 8.0: found 0.863, predicted 0.796, ratio 1.08
+  shortest period >= 10.0: found 0.739, predicted 0.683, ratio 1.08

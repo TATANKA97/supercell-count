@@ -1,9 +1,9 @@
-"""Tests of Corollary 4 (generic count) and Theorem 7 (hexagonal isotropic count) by direct enumeration.
+"""Tests of Corollary 4 (generic count) and Theorem 8 (hexagonal isotropic count) by direct enumeration.
 
   python examples/theorem_tests.py          # writes figures/theorem1_tests.csv and figures/isotropic_tests.csv
 
 Corollary 4: cube tolerance |E_ij| <= eps (volume 8 eps^3), lattices with cell area of order 1, all series
-reported (no selection). Theorem 7: exact count of coprime Eisenstein pairs, independent of the enumeration.
+reported (no selection). Theorem 8: exact count of coprime Eisenstein pairs, independent of the enumeration.
 """
 import csv
 import math

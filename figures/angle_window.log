@@ -1,0 +1,25 @@
+graphene/hBN, eps = 0.01, A = 800.0, lambda = 1.50: 5040 generic, 726 isotropic matches in all; generic at theta = 0 exactly (mod 60): 0
+  generic found / predicted: 0.600; beyond 1 deg of alignment: 0.621; primitive cells match within the tolerance: False
+  |theta| <= 1.0 deg (mod 60): generic 0 (predicted 280), isotropic 0 (predicted 26); configurations ~ 0 (predicted 51)
+  |theta| <= 3.0 deg (mod 60): generic 0 (predicted 840), isotropic 0 (predicted 77); configurations ~ 0 (predicted 153)
+  |theta| <= 5.0 deg (mod 60): generic 252 (predicted 1399), isotropic 36 (predicted 128); configurations ~ 48 (predicted 255)
+graphene/hBN, eps = 0.02, A = 500.0, lambda = 1.87: 13230 generic, 552 isotropic matches in all; generic at theta = 0 exactly (mod 60): 1476
+  generic found / predicted: 1.281; beyond 1 deg of alignment: 0.788; primitive cells match within the tolerance: True
+  |theta| <= 1.0 deg (mod 60): generic 5364 (predicted 344), isotropic 6 (predicted 20); configurations ~ 895 (predicted 61)
+  |theta| <= 3.0 deg (mod 60): generic 5364 (predicted 1033), isotropic 6 (predicted 60); configurations ~ 895 (predicted 182)
+  |theta| <= 5.0 deg (mod 60): generic 5364 (predicted 1722), isotropic 6 (predicted 100); configurations ~ 895 (predicted 304)
+graphene/MoS2, eps = 0.04, A = 400.0, lambda = 2.37: 13428 generic, 564 isotropic matches in all; generic at theta = 0 exactly (mod 60): 144
+  generic found / predicted: 1.000; beyond 1 deg of alignment: 0.988; primitive cells match within the tolerance: False
+  |theta| <= 1.0 deg (mod 60): generic 612 (predicted 447), isotropic 12 (predicted 16); configurations ~ 104 (predicted 77)
+  |theta| <= 3.0 deg (mod 60): generic 1116 (predicted 1342), isotropic 60 (predicted 48); configurations ~ 196 (predicted 232)
+  |theta| <= 5.0 deg (mod 60): generic 1980 (predicted 2237), isotropic 108 (predicted 81); configurations ~ 348 (predicted 386)
+graphene/hBN, eps = 0.02, A = 650.0, lambda = 2.43: 35676 generic, 924 isotropic matches in all; generic at theta = 0 exactly (mod 60): 2772
+  generic found / predicted: 1.235; beyond 1 deg of alignment: 0.820; primitive cells match within the tolerance: True
+  |theta| <= 1.0 deg (mod 60): generic 12780 (predicted 963), isotropic 6 (predicted 34); configurations ~ 2131 (predicted 166)
+  |theta| <= 3.0 deg (mod 60): generic 12780 (predicted 2889), isotropic 6 (predicted 101); configurations ~ 2131 (predicted 498)
+  |theta| <= 5.0 deg (mod 60): generic 12780 (predicted 4815), isotropic 6 (predicted 168); configurations ~ 2131 (predicted 830)
+graphene/hBN, eps = 0.03, A = 450.0, lambda = 2.53: 32238 generic, 636 isotropic matches in all; generic at theta = 0 exactly (mod 60): 1548
+  generic found / predicted: 1.439; beyond 1 deg of alignment: 0.920; primitive cells match within the tolerance: True
+  |theta| <= 1.0 deg (mod 60): generic 12312 (predicted 747), isotropic 6 (predicted 24); configurations ~ 2053 (predicted 128)
+  |theta| <= 3.0 deg (mod 60): generic 14688 (predicted 2240), isotropic 6 (predicted 72); configurations ~ 2449 (predicted 385)
+  |theta| <= 5.0 deg (mod 60): generic 14688 (predicted 3733), isotropic 6 (predicted 121); configurations ~ 2449 (predicted 642)

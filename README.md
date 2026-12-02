@@ -6,8 +6,8 @@ asymptotic formulas be trusted at the cell sizes you can afford? This package gi
 * the **predicted number** of primitive matches (common supercell + strain map) of two planar lattices with
   area up to `A` and strain within a tolerance `eps`, counted over all angles (Theorem 1 and Corollary 4 of the article:
   `N ~ 15/(pi zeta(3)) vol(S) A^4/(a1 a2)^2`);
-* for two **hexagonal** layers, the asymptotic count of matches with isotropic strain (Theorem 7);
-* for **any** two lattices, a **lower bound** on the size of every match (Proposition 8), with its
+* for two **hexagonal** layers, the asymptotic count of matches with isotropic strain (Theorem 8);
+* for **any** two lattices, a **lower bound** on the size of every match (Proposition 9), with its
   sensitivity to the lattice constants;
 * the **regime parameter** `lambda = eps A / sqrt(a1 a2)`, an empirical indicator of how far the
   asymptotic counts are from the actual ones;
@@ -52,7 +52,7 @@ cells[0]   # the 28/27 cell, theta = +-10.89 deg, isotropic strain -0.087 % with
 | **Strain** | all of it on layer 1. With strain `e'` split equally between the layers, `1 + e = (1 + e')/(1 - e')`, i.e. `e ~ 2e'` (`--split`) |
 | **Tolerance** | `spectral` (default): both principal strains `abs(e_i) <= eps`. `cube`: `abs(E_ij) <= eps` |
 | **Area** | area of the supercell in layer 1, in angstrom^2. Cells: `n2 a2 = n1 a1 det(I + E)`; atoms = `n1 s1 + n2 s2` |
-| **Counting** | every angle `theta` in `[0, 360)` is counted, and only primitive matches (not multiples of smaller ones). Configurations distinct up to the rotations of each layer: divide by `abs(SO(L1)) abs(SO(L2)) / 2` (18 for two hexagonal layers), except isotropic matches. These are rotations of the Bravais lattices: for physically distinct stackings of crystals with only threefold rotations (h-BN, dichalcogenides) use the crystal rotation groups, e.g. 9 for two dichalcogenides (Remark 1 of the article) |
+| **Counting** | every angle `theta` in `[0, 360)` is counted, and only primitive matches (not multiples of smaller ones). Configurations distinct up to the rotations of each layer: divide by `abs(SO(L1)) abs(SO(L2)) / 2` (18 for two hexagonal layers), except isotropic matches. These are rotations of the Bravais lattices: for physically distinct stackings of crystals with only threefold rotations (h-BN, dichalcogenides) use the crystal rotation groups, e.g. 9 for two dichalcogenides (Remark 3 of the article) |
 | **Reflections** | matches with one layer reflected (`det T < 0`) are a separate family with the same asymptotics; not included |
 
 Comparing with pymatgen's `ZSLGenerator`: ZSL returns one match per pair of sublattices whose reduced bases
@@ -62,12 +62,12 @@ primitive matches, as `examples/compare_pymatgen.py` does.
 
 ## Which number to trust
 
-* **Proposition 8** (`min_cells_1`, `min_cells_2`) is a theorem: no match within the tolerance has fewer
+* **Proposition 9** (`min_cells_1`, `min_cells_2`) is a theorem: no match within the tolerance has fewer
   cells. For nearly equal layers it depends strongly on the lattice constants (`--uncertainty` shows the
   range on a grid), and it gives 1 when the cell areas differ by less than the tolerance allows.
 * The **asymptotic counts** are exact only for large cells. In the enumerations of the article, for
   `lambda < 1` the generic count is off by a factor 3 or more, the isotropic count of hexagonal pairs
-  (Theorem 7) stays within 15 % for `eps <= 0.01`, and isotropic matches are the majority up to
+  (Theorem 8) stays within 15 % for `eps <= 0.01`, and isotropic matches are the majority up to
   `lambda ~ 0.7` but not at 0.94; for `1 <= lambda < 2` the generic count was off by -51 % to +28 % on
   real pairs; for `2 <= lambda <= 5` it was within -10 % / +9 % for lattices without special symmetry
   (within -5 % / +6 % for `lambda >= 4`) and between -20 % and +19 % for symmetric ones. The sign of the
@@ -89,12 +89,19 @@ primitive matches, as `examples/compare_pymatgen.py` does.
   minimality of specific cells.
 * `examples/theorem_tests.py` (`eisenstein_coprime_count`): direct count of isotropic matches of hexagonal
   layers via coprime Eisenstein integers.
+* `reduce_matches(l1, l2, pairs)`: reduces the raw output of a supercell search (pairs of film and substrate
+  supercell vectors, e.g. `m.film_sl_vectors`, `m.substrate_sl_vectors` from pymatgen's `ZSLGenerator`) to
+  distinct primitive matches: non-primitive ones are replaced by their saturation, duplicates merged, reflected
+  pairings counted and dropped. Tested on synthetic lists built from the enumeration, not yet on pymatgen output.
 * `examples/compare_pymatgen.py`: removes non-primitive multiples, repeated shapes and reflected pairings
   from lattice-matching output and compares classes (area, principal strains).
 * `predict`: expected number of chance coincidences, usable as a null model when assigning an observed
   superstructure to a commensurate cell. `generic_all` and `iso_all` count matches over all angles (Corollary 4,
-  Theorem 7); `generic_distinct` and `iso_distinct` count configurations up to rotations of the layers.
+  Theorem 8); `generic_distinct` and `iso_distinct` count configurations up to rotations of the layers.
 * `--uncertainty`: sensitivity of every estimate to the lattice constants.
+* Symmetry is detected on the reduced lattice parameters with a relative tolerance of 1e-6 on the lengths
+  and 1e-6 degrees on the angle: give hexagonal or square lattices with exactly equal lengths, or the
+  isotropic family and the symmetry factors are not used.
 * `lean/PaperBounds.lean`: reusable integer-window lemmas for certifying minimal supercells.
 
 ## Lattice constants
@@ -109,13 +116,19 @@ Use the constants of the method you will run.
 ```bash
 pytest -q                          # formulas, bounds, 28/27 cell, enumeration = brute force (9 cases)
 python examples/figures.py         # Figures 1-2 and Table 2 of the article
-python examples/theorem_tests.py   # tests of Corollary 4 and Theorem 7 (all series)
+python examples/theorem_tests.py   # tests of Corollary 4 and Theorem 8 (all series)
 python examples/graphene_hbn.py    # graphene/hBN and MoS2/WS2 numbers
 python examples/compare_pymatgen.py
 python examples/convergence.py     # rate of convergence for a generic pair (slow: up to ~20 min per point)
 python examples/convergence_pairs.py
 python examples/discreteness.py    # all ratios recomputed at the effective area
-python examples/check_transfer.py  # Monte Carlo check of the transfer density, Z = 2 pi^2, spectral volume
+python examples/check_lemma2.py    # Lemma 2: density of the transfer, bounded-weight Monte Carlo
+python examples/check_transfer.py  # Z = 2 pi^2 and the spectral volume
+python examples/check_heuristic.py # the sigma(n) heuristic for the constant, supercell by supercell
+python examples/shapes.py          # shapes of the supercells against the hyperbolic measure
+python examples/shapes_convergence.py  # convergence of the shape tails (about 25 min)
+python examples/angle_window.py    # matches in angle windows around alignment
+python examples/null_model.py      # graphene/Ir(111): cells admitted by chance
 ```
 
 Outputs are in `figures/` (CSV, logs, PDF/PNG).
@@ -126,10 +139,9 @@ the conditions on `q1 . q2` and `det[q1, q2]`; these conditions are necessary, s
 brute force in `tests/test_core.py` is independent: annuli for each column separately, no coupling, no
 reduction on layer 2.
 
-The elementary algebraic identities and the integer bounds of the article are checked in Lean 4 v4.36.0 with Mathlib
-(`lean/GeneralCount.lean`, `lean/PaperBounds.lean`, logs in `lean/`; run `lake build` in `lean/`).
-Schmidt's theorem, the transfer density, the lattice-point argument of Theorem 7 and the floating-point
-values of the constants are not formalised.
+Only the integer certificates of the article (the integer-window bounds and the strains of the smallest cells) are
+checked in Lean 4 v4.36.0 with Mathlib (`lean/PaperBounds.lean`, log in `lean/`; run `lake build` in `lean/`).
+The theorems (Schmidt's theorem, the transfer lemma, the counts) are not machine-checked.
 
 ## Licence
 

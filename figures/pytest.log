@@ -1,2 +1,11 @@
-.....................................                                    [100%]
-37 passed in 315.91s (0:05:15)
+............................................................             [100%]
+============================== warnings summary ===============================
+..\..\..\..\..\Python312\Lib\site-packages\anyio\pytest_plugin.py:14
+  C:\Python312\Lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+60 passed, 1 skipped, 1 warning in 396.64s (0:06:36)

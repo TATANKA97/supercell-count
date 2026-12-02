@@ -39,7 +39,7 @@ for name, (ag, ah) in CONSTANTS.items():
           f'{b["size_bound_other"]};  smallest found up to {b["size_bound_other"] + 2} graphene cells: {small};  '
           f'aligned {n}x{n} on {m}x{m} ({100 * (m * float(rho) / n - 1):+.4f} %, {2 * n * n + 2 * m * m} atoms)')
 
-print('\nMoS2/WS2, eps = 0.05 %: Proposition 8 on a 21 x 21 grid of +-0.01 angstrom around 3.1604 / 3.1532')
+print('\nMoS2/WS2, eps = 0.05 %: Proposition 9 on a 21 x 21 grid of +-0.01 angstrom around 3.1604 / 3.1532')
 vals, none = [], 0
 for i in range(-10, 11):
     for j in range(-10, 11):
@@ -61,7 +61,7 @@ c28 = [x for x in found if round(x.area / a1) == 28]
 print(f'  {len(c28)} matches, {sum(x.isotropic for x in c28)} isotropic, angles mod 60: '
       f'{sorted({round(x.theta % 60, 3) for x in c28})}')
 
-print('\nProposition 8, exact criterion, eps = 0.1 %, against enumeration up to min_cells_1 + 3 cells of layer 1')
+print('\nProposition 9, exact criterion, eps = 0.1 %, against enumeration up to min_cells_1 + 3 cells of layer 1')
 from supercell_count import MATERIALS  # noqa: E402
 for n1, n2 in [('graphene', 'MoS2'), ('graphene', 'WSe2'), ('hBN', 'MoS2'), ('graphene', 'hBN')]:
     l1, l2 = MATERIALS[n1], MATERIALS[n2]

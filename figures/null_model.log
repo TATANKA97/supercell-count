@@ -1,0 +1,6 @@
+graphene/Ir(111), area <= 541 A^2 (side 25 A), mismatch 0.1031
+  eps = 0.002, lambda = 0.19: configurations found 4.0 (generic 0.0, isotropic 4.0); predicted generic 0.6, isotropic 10.0; smallest area 477.4
+  eps = 0.005, lambda = 0.47: configurations found 30.0 (generic 0.0, isotropic 30.0); predicted generic 9.0, isotropic 25.0; smallest area 272.8
+  eps = 0.010, lambda = 0.94: configurations found 97.0 (generic 38.0, isotropic 59.0); predicted generic 71.6, isotropic 50.1; smallest area 83.9
+  eps = 0.020, lambda = 1.87: configurations found 578.0 (generic 459.0, isotropic 119.0); predicted generic 573.0, isotropic 100.2; smallest area 83.9
+  eps = 0.040, lambda = 3.74: configurations found 3984.0 (generic 3768.0, isotropic 216.0); predicted generic 4584.4, isotropic 200.3; smallest area 47.2
