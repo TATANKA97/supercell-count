@@ -4,4 +4,4 @@ from .core import (Match, cell_area, enumerate_matches, lattice_basis, orbits, p
                    split_to_one_layer, tolerance_volume)
 from .materials import MATERIALS
 
-__version__ = '1.0.0'
+__version__ = '1.1.0'
